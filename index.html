@@ -4,21 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jatin Narula — Arbitration & Dispute Resolution</title>
+  <meta name="description" content="Portfolio of Jatin Narula — focused on commercial arbitration, mediation and strategic dispute resolution." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
   <style>
     :root {
-      --bg: #0a0908;
-      --ink: #f5f0e8;
-      --muted: #9a9488;
-      --gold: #c9a84c;
-      --gold-light: #e8d5a3;
-      --deep: #1a1714;
-      --line: rgba(201, 168, 76, 0.25);
+      --bg: #080706;
+      --surface: #12100e;
+      --ink: #f2ebe0;
+      --muted: #8f877a;
+      --gold: #c9a227;
+      --gold-soft: #d4b96a;
+      --gold-dim: rgba(201, 162, 39, 0.18);
+      --line: rgba(201, 162, 39, 0.18);
+      --line-strong: rgba(201, 162, 39, 0.35);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,58 +32,73 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       overflow-x: hidden;
       cursor: none;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Custom cursor */
+    /* Grain overlay for depth */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.6;
+    }
+
+    /* Cursor */
     .cursor {
       position: fixed;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       background: var(--gold);
       border-radius: 50%;
       pointer-events: none;
       z-index: 10000;
       mix-blend-mode: difference;
-      transition: transform 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .cursor-ring {
       position: fixed;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--gold);
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(201, 162, 39, 0.55);
       border-radius: 50%;
       pointer-events: none;
       z-index: 9999;
-      transition: width 0.3s, height 0.3s, border-color 0.3s;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s,
+                  background 0.35s;
     }
-    .cursor.grow, .cursor-ring.grow {
-      transform: scale(2.8);
-    }
+    .cursor.grow { transform: scale(3.2); }
     .cursor-ring.grow {
-      width: 70px;
-      height: 70px;
-      border-color: var(--gold-light);
+      width: 64px;
+      height: 64px;
+      border-color: var(--gold-soft);
+      background: rgba(201, 162, 39, 0.06);
     }
 
-    /* Progress bar */
+    /* Progress */
     .progress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
       width: 0%;
       z-index: 1000;
+      transform-origin: left;
     }
 
-    /* Navigation */
+    /* Nav */
     nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 1.8rem 4rem;
+      padding: 2rem 4.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -88,25 +106,25 @@
     }
     .nav-logo {
       font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.18em;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
     }
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 2.8rem;
       list-style: none;
     }
     .nav-links a {
       font-family: 'Syne', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--ink);
       text-decoration: none;
-      opacity: 0.7;
-      transition: opacity 0.3s;
+      opacity: 0.55;
+      transition: opacity 0.35s;
     }
     .nav-links a:hover { opacity: 1; }
 
@@ -123,9 +141,9 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: 
-        radial-gradient(ellipse at 30% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 70% 80%, rgba(201,168,76,0.05) 0%, transparent 45%),
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,162,39,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 80% 100%, rgba(201,162,39,0.04) 0%, transparent 50%),
         var(--bg);
     }
     .hero-content {
@@ -133,22 +151,23 @@
       z-index: 2;
       text-align: center;
       padding: 0 2rem;
+      max-width: 1100px;
     }
     .hero-eyebrow {
       font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.35em;
+      font-size: 0.68rem;
+      letter-spacing: 0.42em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 2rem;
+      margin-bottom: 2.4rem;
       opacity: 0;
     }
     .hero-title {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(3.5rem, 12vw, 9rem);
-      line-height: 0.92;
-      letter-spacing: -0.03em;
+      font-size: clamp(4rem, 13vw, 9.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.035em;
       overflow: hidden;
     }
     .hero-title .line {
@@ -157,71 +176,78 @@
     }
     .hero-title .line span {
       display: inline-block;
-      transform: translateY(110%);
+      transform: translateY(115%);
     }
     .hero-sub {
-      font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+      font-size: clamp(1.2rem, 2.3vw, 1.55rem);
       font-style: italic;
+      font-weight: 400;
       color: var(--muted);
-      margin-top: 2rem;
-      max-width: 520px;
+      margin-top: 2.4rem;
+      max-width: 480px;
       margin-left: auto;
       margin-right: auto;
       opacity: 0;
-      line-height: 1.5;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
     }
     .hero-scroll {
       position: absolute;
-      bottom: 3rem;
+      bottom: 3.2rem;
       left: 50%;
       transform: translateX(-50%);
       font-family: 'Syne', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.3em;
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--muted);
       opacity: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
     }
-    .hero-scroll::after {
-      content: '';
-      display: block;
+    .hero-scroll .bar {
       width: 1px;
-      height: 50px;
+      height: 48px;
       background: linear-gradient(to bottom, var(--gold), transparent);
-      margin: 12px auto 0;
+      transform-origin: top;
     }
 
     /* ========== STATEMENT ========== */
     .statement {
-      min-height: 100vh;
+      min-height: 110vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8rem 4rem;
+      padding: 10rem 5rem;
       position: relative;
     }
+    .statement-inner {
+      max-width: 920px;
+    }
     .statement-text {
-      max-width: 900px;
-      font-size: clamp(1.8rem, 4.5vw, 3.4rem);
-      line-height: 1.35;
+      font-size: clamp(1.9rem, 4.2vw, 3.15rem);
+      line-height: 1.42;
       font-weight: 500;
       text-align: center;
+      letter-spacing: -0.01em;
     }
     .statement-text .word {
       display: inline-block;
-      opacity: 0.15;
-      transition: opacity 0.1s;
+      opacity: 0.12;
+      margin-right: 0.22em;
+      transition: opacity 0.08s linear;
     }
     .statement-text .word.active {
       opacity: 1;
-      color: var(--ink);
     }
     .statement-text .highlight {
-      color: var(--gold);
+      color: var(--gold-soft);
       font-style: italic;
     }
 
-    /* ========== EXPERIENCE HORIZONTAL ========== */
+    /* ========== EXPERIENCE ========== */
     .exp-section {
       position: relative;
       height: 100vh;
@@ -229,20 +255,21 @@
     }
     .exp-header {
       position: absolute;
-      top: 3.5rem;
-      left: 4rem;
+      top: 3.8rem;
+      left: 4.5rem;
       z-index: 10;
     }
-    .exp-header h2 {
+    .exp-header .label {
       font-family: 'Syne', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
     }
-    .exp-header p {
-      font-size: 1.4rem;
+    .exp-header h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
       font-style: italic;
       color: var(--muted);
     }
@@ -251,142 +278,153 @@
       height: 100%;
       width: max-content;
       align-items: center;
-      padding: 0 15vw;
-      gap: 4rem;
+      padding: 0 18vw;
+      gap: 3.5rem;
     }
     .exp-panel {
-      width: 70vw;
-      max-width: 780px;
-      height: 65vh;
-      background: var(--deep);
+      width: 68vw;
+      max-width: 720px;
+      height: 62vh;
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 3.5rem;
+      border-radius: 3px;
+      padding: 3.2rem 3.4rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
+      transition: border-color 0.5s, box-shadow 0.5s;
     }
-    .exp-panel::before {
-      content: '';
+    .exp-panel:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+    }
+    .exp-panel .accent {
       position: absolute;
       top: 0;
       left: 0;
-      width: 4px;
+      width: 3px;
       height: 100%;
       background: var(--gold);
       transform: scaleY(0);
       transform-origin: top;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .exp-panel:hover::before {
+    .exp-panel:hover .accent {
       transform: scaleY(1);
     }
     .exp-panel .num {
       font-family: 'Syne', sans-serif;
-      font-size: 4rem;
+      font-size: 3.6rem;
       font-weight: 800;
-      color: rgba(201,168,76,0.12);
+      color: rgba(201,162,39,0.09);
       position: absolute;
-      top: 1.5rem;
+      top: 1.4rem;
       right: 2rem;
       line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .exp-date {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
     }
     .exp-org {
       font-family: 'Syne', sans-serif;
       font-weight: 700;
-      font-size: 1.6rem;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.3rem;
+      font-size: 1.55rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.25rem;
     }
     .exp-role {
       font-size: 1.05rem;
       font-style: italic;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-    }
-    .exp-date {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2rem;
+      color: var(--gold-soft);
+      margin-bottom: 1.8rem;
     }
     .exp-points {
       list-style: none;
     }
     .exp-points li {
       font-size: 1.05rem;
-      line-height: 1.55;
-      color: #c8c0b4;
-      margin-bottom: 0.7rem;
-      padding-left: 1.2rem;
+      line-height: 1.6;
+      color: #b8b0a4;
+      margin-bottom: 0.75rem;
+      padding-left: 1.3rem;
       position: relative;
     }
     .exp-points li::before {
-      content: '—';
+      content: '';
       position: absolute;
       left: 0;
-      color: var(--gold);
+      top: 0.7em;
+      width: 8px;
+      height: 1px;
+      background: var(--gold);
     }
 
     /* ========== MOOTS ========== */
     .moots {
-      padding: 10rem 4rem;
+      padding: 11rem 4.5rem 9rem;
       position: relative;
     }
     .moots-header {
-      max-width: 700px;
-      margin-bottom: 5rem;
+      max-width: 640px;
+      margin-bottom: 5.5rem;
     }
     .moots-header .label {
       font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
     .moots-header h2 {
       font-family: 'Syne', sans-serif;
       font-weight: 700;
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
     .moot-list {
       display: flex;
       flex-direction: column;
-      gap: 0;
     }
     .moot-row {
       display: grid;
-      grid-template-columns: 120px 1fr 200px;
+      grid-template-columns: 110px 1fr 220px;
       align-items: center;
-      padding: 2.2rem 0;
-      border-top: 1px solid rgba(201,168,76,0.15);
-      transition: background 0.4s;
+      padding: 2.1rem 0.5rem;
+      border-top: 1px solid var(--line);
+      transition: background 0.4s, padding 0.4s;
       position: relative;
     }
     .moot-row:last-child {
-      border-bottom: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid var(--line);
     }
     .moot-row:hover {
-      background: rgba(201,168,76,0.04);
+      background: rgba(201,162,39,0.035);
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
     }
     .moot-rank {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 2.2rem;
+      font-size: 1.9rem;
       color: var(--gold);
+      letter-spacing: -0.02em;
     }
     .moot-title {
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       font-weight: 500;
       line-height: 1.35;
+      letter-spacing: -0.01em;
     }
     .moot-org {
       font-size: 0.95rem;
@@ -397,97 +435,109 @@
 
     /* ========== TRAINING ========== */
     .training {
-      min-height: 80vh;
+      min-height: 75vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8rem 4rem;
-      background: linear-gradient(180deg, transparent, rgba(201,168,76,0.03), transparent);
+      padding: 9rem 4.5rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(201,162,39,0.025) 50%, transparent 100%);
     }
     .training-inner {
-      max-width: 800px;
+      max-width: 720px;
       text-align: center;
     }
     .training-inner .label {
       font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 2rem;
+      margin-bottom: 1.6rem;
     }
     .training-inner h2 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
       font-weight: 700;
-      margin-bottom: 3rem;
+      margin-bottom: 3.2rem;
       line-height: 1.2;
+      letter-spacing: -0.02em;
     }
     .training-items {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.3rem;
     }
     .training-item {
-      padding: 1.8rem 2rem;
+      padding: 1.9rem 2.2rem;
       border: 1px solid var(--line);
       border-radius: 2px;
-      font-size: 1.2rem;
-      transition: all 0.4s;
+      font-size: 1.18rem;
+      line-height: 1.55;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: transparent;
     }
     .training-item:hover {
-      border-color: var(--gold);
-      background: rgba(201,168,76,0.05);
-      transform: scale(1.02);
+      border-color: var(--line-strong);
+      background: rgba(201,162,39,0.04);
+      transform: translateY(-3px);
     }
     .training-item strong {
-      color: var(--gold);
+      color: var(--gold-soft);
       font-weight: 600;
+      display: block;
+      margin-bottom: 0.25rem;
     }
 
-    /* ========== ABOUT / IDENTITY ========== */
+    /* ========== IDENTITY ========== */
     .identity {
-      padding: 10rem 4rem;
+      padding: 10rem 4.5rem;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-      max-width: 1200px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 7rem;
+      align-items: start;
+      max-width: 1180px;
       margin: 0 auto;
     }
     .identity-left h2 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-size: clamp(2.1rem, 3.8vw, 3.2rem);
       font-weight: 700;
       line-height: 1.15;
-      margin-bottom: 2rem;
+      margin-bottom: 2.2rem;
+      letter-spacing: -0.02em;
     }
     .identity-left p {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       line-height: 1.7;
-      color: #c8c0b4;
-      margin-bottom: 1.5rem;
+      color: #b8b0a4;
+      margin-bottom: 1.4rem;
     }
     .identity-right {
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 1.1rem;
+      padding-top: 0.5rem;
     }
     .id-card {
-      padding: 1.5rem 1.8rem;
-      border-left: 3px solid var(--gold);
-      background: rgba(201,168,76,0.04);
+      padding: 1.5rem 1.7rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(201,162,39,0.03);
+      transition: background 0.35s;
+    }
+    .id-card:hover {
+      background: rgba(201,162,39,0.06);
     }
     .id-card .label {
       font-family: 'Syne', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
     .id-card .value {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
+      line-height: 1.45;
     }
 
     /* ========== CONTACT ========== */
@@ -498,40 +548,51 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 6rem 2rem;
+      padding: 7rem 2rem;
       position: relative;
+    }
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--line-strong));
     }
     .contact h2 {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(3rem, 8vw, 6rem);
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      line-height: 1;
+      font-size: clamp(3.2rem, 9vw, 6.5rem);
+      letter-spacing: -0.035em;
+      margin-bottom: 1.4rem;
+      line-height: 0.95;
     }
     .contact p {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       color: var(--muted);
-      max-width: 480px;
-      margin-bottom: 3rem;
+      max-width: 420px;
+      margin-bottom: 3.2rem;
       font-style: italic;
+      line-height: 1.55;
     }
     .contact-links {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
       align-items: center;
     }
     .contact-links a {
       font-family: 'Syne', sans-serif;
-      font-size: 0.9rem;
-      letter-spacing: 0.12em;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink);
       text-decoration: none;
-      padding: 1rem 2.5rem;
+      padding: 1.05rem 2.6rem;
       border: 1px solid var(--line);
-      transition: all 0.4s;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
       overflow: hidden;
     }
@@ -542,7 +603,7 @@
       background: var(--gold);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: -1;
     }
     .contact-links a:hover {
@@ -555,24 +616,45 @@
 
     footer {
       text-align: center;
-      padding: 2.5rem;
+      padding: 2.8rem;
       font-family: 'Syne', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
-      border-top: 1px solid rgba(201,168,76,0.1);
+      border-top: 1px solid rgba(201,162,39,0.1);
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
-      nav { padding: 1.4rem 1.5rem; }
+    @media (max-width: 960px) {
+      nav { padding: 1.5rem 1.8rem; }
       .nav-links { display: none; }
-      .identity { grid-template-columns: 1fr; gap: 3rem; }
-      .moot-row { grid-template-columns: 80px 1fr; gap: 0.5rem; }
-      .moot-org { grid-column: 2; text-align: left; margin-top: 0.3rem; }
-      .exp-panel { width: 85vw; padding: 2rem; }
-      .statement, .moots, .training, .identity { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .identity {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+        padding: 7rem 1.8rem;
+      }
+      .moot-row {
+        grid-template-columns: 80px 1fr;
+        gap: 0.4rem;
+      }
+      .moot-org {
+        grid-column: 2;
+        text-align: left;
+        margin-top: 0.25rem;
+      }
+      .exp-panel {
+        width: 84vw;
+        padding: 2.2rem;
+        height: auto;
+        min-height: 55vh;
+      }
+      .exp-header { left: 1.8rem; top: 2.8rem; }
+      .statement, .moots, .training {
+        padding-left: 1.8rem;
+        padding-right: 1.8rem;
+      }
+      .hero-title { font-size: clamp(3.2rem, 14vw, 5.5rem); }
     }
   </style>
 </head>
@@ -601,60 +683,66 @@
         <span class="line"><span>Narula</span></span>
       </h1>
       <p class="hero-sub">Building a practice at the intersection of commercial arbitration, interim relief, and strategic dispute resolution.</p>
-      <div class="hero-scroll">Scroll to explore</div>
+      <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="bar"></div>
+      </div>
     </div>
   </section>
 
   <!-- STATEMENT -->
   <section class="statement" id="statement">
-    <p class="statement-text">
-      <span class="word">I</span>
-      <span class="word">approach</span>
-      <span class="word">every</span>
-      <span class="word">dispute</span>
-      <span class="word">as</span>
-      <span class="word">a</span>
-      <span class="word">structured</span>
-      <span class="word">process</span>
-      <span class="word">—</span>
-      <span class="word">from</span>
-      <span class="word">interim</span>
-      <span class="word">measures</span>
-      <span class="word">under</span>
-      <span class="word">Section</span>
-      <span class="word">9</span>
-      <span class="word">to</span>
-      <span class="word">the</span>
-      <span class="word">final</span>
-      <span class="word">award,</span>
-      <span class="word">from</span>
-      <span class="word">Section</span>
-      <span class="word">34</span>
-      <span class="word">challenges</span>
-      <span class="word">to</span>
-      <span class="word">the</span>
-      <span class="word">quiet</span>
-      <span class="word">discipline</span>
-      <span class="word">of</span>
-      <span class="word">mediation.</span>
-      <span class="word highlight">The</span>
-      <span class="word highlight">tribunal</span>
-      <span class="word highlight">is</span>
-      <span class="word highlight">where</span>
-      <span class="word highlight">strategy</span>
-      <span class="word highlight">meets</span>
-      <span class="word highlight">precision.</span>
-    </p>
+    <div class="statement-inner">
+      <p class="statement-text">
+        <span class="word">I</span>
+        <span class="word">approach</span>
+        <span class="word">every</span>
+        <span class="word">dispute</span>
+        <span class="word">as</span>
+        <span class="word">a</span>
+        <span class="word">structured</span>
+        <span class="word">process</span>
+        <span class="word">—</span>
+        <span class="word">from</span>
+        <span class="word">interim</span>
+        <span class="word">measures</span>
+        <span class="word">under</span>
+        <span class="word">Section</span>
+        <span class="word">9</span>
+        <span class="word">to</span>
+        <span class="word">the</span>
+        <span class="word">final</span>
+        <span class="word">award,</span>
+        <span class="word">from</span>
+        <span class="word">Section</span>
+        <span class="word">34</span>
+        <span class="word">challenges</span>
+        <span class="word">to</span>
+        <span class="word">the</span>
+        <span class="word">quiet</span>
+        <span class="word">discipline</span>
+        <span class="word">of</span>
+        <span class="word">mediation.</span>
+        <span class="word highlight">The</span>
+        <span class="word highlight">tribunal</span>
+        <span class="word highlight">is</span>
+        <span class="word highlight">where</span>
+        <span class="word highlight">strategy</span>
+        <span class="word highlight">meets</span>
+        <span class="word highlight">precision.</span>
+      </p>
+    </div>
   </section>
 
-  <!-- EXPERIENCE HORIZONTAL -->
+  <!-- EXPERIENCE -->
   <section class="exp-section" id="experience">
     <div class="exp-header">
-      <h2>Selected Experience</h2>
-      <p>Chambers · Firms · Centres</p>
+      <div class="label">Selected Experience</div>
+      <h2>Chambers · Firms · Centres</h2>
     </div>
     <div class="exp-track" id="expTrack">
       <div class="exp-panel">
+        <div class="accent"></div>
         <div class="num">01</div>
         <div>
           <div class="exp-date">Upcoming</div>
@@ -667,6 +755,7 @@
       </div>
 
       <div class="exp-panel">
+        <div class="accent"></div>
         <div class="num">02</div>
         <div>
           <div class="exp-date">July 2026</div>
@@ -681,6 +770,7 @@
       </div>
 
       <div class="exp-panel">
+        <div class="accent"></div>
         <div class="num">03</div>
         <div>
           <div class="exp-date">January 2026</div>
@@ -695,6 +785,7 @@
       </div>
 
       <div class="exp-panel">
+        <div class="accent"></div>
         <div class="num">04</div>
         <div>
           <div class="exp-date">December 2025</div>
@@ -709,6 +800,7 @@
       </div>
 
       <div class="exp-panel">
+        <div class="accent"></div>
         <div class="num">05</div>
         <div>
           <div class="exp-date">June 2025</div>
@@ -723,6 +815,7 @@
       </div>
 
       <div class="exp-panel">
+        <div class="accent"></div>
         <div class="num">06</div>
         <div>
           <div class="exp-date">2024</div>
@@ -780,11 +873,11 @@
       <h2>Formal grounding in the practice of dispute resolution</h2>
       <div class="training-items">
         <div class="training-item">
-          <strong>40-Hour Hybrid Mediation Training</strong><br>
+          <strong>40-Hour Hybrid Mediation Training</strong>
           Mediation and Conciliation Project Committee, Supreme Court of India
         </div>
         <div class="training-item">
-          <strong>Practitioner’s Guide to Arbitration</strong><br>
+          <strong>Practitioner’s Guide to Arbitration</strong>
           1-Credit Course by Khaitan & Co., Mumbai (commencing October 2026)
         </div>
       </div>
@@ -830,7 +923,7 @@
   <script>
     gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-    // Custom cursor
+    // Cursor
     const cursor = document.getElementById('cursor');
     const ring = document.getElementById('cursorRing');
     let mx = 0, my = 0, rx = 0, ry = 0;
@@ -838,13 +931,13 @@
     document.addEventListener('mousemove', e => {
       mx = e.clientX;
       my = e.clientY;
-      cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+      cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
     });
 
     function animateRing() {
-      rx += (mx - rx) * 0.15;
-      ry += (my - ry) * 0.15;
-      ring.style.transform = `translate(${rx - 22}px, ${ry - 22}px)`;
+      rx += (mx - rx) * 0.13;
+      ry += (my - ry) * 0.13;
+      ring.style.transform = `translate(${rx - 20}px, ${ry - 20}px)`;
       requestAnimationFrame(animateRing);
     }
     animateRing();
@@ -860,45 +953,42 @@
       });
     });
 
-    // Progress bar
+    // Progress
     gsap.to('#progress', {
-      width: '100%',
+      scaleX: 1,
       ease: 'none',
       scrollTrigger: {
         trigger: 'body',
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.3
+        scrub: 0.25
       }
     });
 
-    // Hero entrance
+    // Hero
     const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
     heroTl
-      .to('.hero-eyebrow', { opacity: 1, y: 0, duration: 1, delay: 0.3 })
-      .to('.hero-title .line span', { y: 0, duration: 1.2, stagger: 0.15 }, '-=0.6')
-      .to('.hero-sub', { opacity: 1, y: 0, duration: 1 }, '-=0.7')
-      .to('.hero-scroll', { opacity: 1, duration: 0.8 }, '-=0.4');
+      .to('.hero-eyebrow', { opacity: 1, duration: 1.1, delay: 0.25 })
+      .to('.hero-title .line span', { y: 0, duration: 1.35, stagger: 0.14 }, '-=0.7')
+      .to('.hero-sub', { opacity: 1, duration: 1.1 }, '-=0.8')
+      .to('.hero-scroll', { opacity: 1, duration: 0.9 }, '-=0.5')
+      .from('.hero-scroll .bar', { scaleY: 0, duration: 0.9, ease: 'power2.out' }, '-=0.7');
 
-    // Statement word-by-word reveal on scroll
+    // Statement words
     const words = document.querySelectorAll('.statement-text .word');
     words.forEach((word, i) => {
-      gsap.to(word, {
-        opacity: 1,
-        scrollTrigger: {
-          trigger: '.statement',
-          start: `top+=${i * 12} 70%`,
-          end: `top+=${i * 12 + 40} 50%`,
-          scrub: true,
-          toggleClass: { targets: word, className: 'active' }
-        }
+      ScrollTrigger.create({
+        trigger: '.statement',
+        start: `top+=${i * 14} 72%`,
+        end: `top+=${i * 14 + 50} 48%`,
+        onEnter: () => word.classList.add('active'),
+        onLeaveBack: () => word.classList.remove('active'),
+        scrub: true
       });
     });
 
-    // Horizontal scroll for experience
+    // Horizontal experience
     const track = document.getElementById('expTrack');
-    const panels = gsap.utils.toArray('.exp-panel');
-
     gsap.to(track, {
       x: () => -(track.scrollWidth - window.innerWidth),
       ease: 'none',
@@ -906,81 +996,81 @@
         trigger: '.exp-section',
         start: 'top top',
         end: () => `+=${track.scrollWidth - window.innerWidth}`,
-        scrub: 1,
+        scrub: 1.1,
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true
       }
     });
 
-    // Moot rows stagger
+    // Moots
     gsap.from('.moot-row', {
-      y: 40,
+      y: 36,
       opacity: 0,
-      duration: 0.8,
-      stagger: 0.12,
+      duration: 0.85,
+      stagger: 0.1,
       ease: 'power3.out',
       scrollTrigger: {
         trigger: '.moot-list',
-        start: 'top 75%'
+        start: 'top 78%'
       }
     });
 
-    // Training items
+    // Training
     gsap.from('.training-item', {
-      y: 50,
+      y: 45,
       opacity: 0,
-      duration: 0.9,
-      stagger: 0.2,
+      duration: 0.95,
+      stagger: 0.18,
       ease: 'power3.out',
       scrollTrigger: {
         trigger: '.training',
-        start: 'top 70%'
+        start: 'top 72%'
       }
     });
 
     // Identity
     gsap.from('.identity-left', {
-      x: -60,
+      x: -50,
       opacity: 0,
-      duration: 1,
+      duration: 1.05,
       ease: 'power3.out',
-      scrollTrigger: { trigger: '.identity', start: 'top 70%' }
+      scrollTrigger: { trigger: '.identity', start: 'top 72%' }
     });
     gsap.from('.id-card', {
-      x: 40,
+      x: 35,
       opacity: 0,
-      duration: 0.8,
-      stagger: 0.15,
+      duration: 0.85,
+      stagger: 0.13,
       ease: 'power3.out',
-      scrollTrigger: { trigger: '.identity', start: 'top 70%' }
+      scrollTrigger: { trigger: '.identity', start: 'top 72%' }
     });
 
     // Contact
     gsap.from('.contact h2', {
-      y: 80,
+      y: 70,
       opacity: 0,
-      duration: 1.1,
+      duration: 1.15,
       ease: 'power4.out',
-      scrollTrigger: { trigger: '.contact', start: 'top 70%' }
+      scrollTrigger: { trigger: '.contact', start: 'top 72%' }
     });
     gsap.from('.contact p, .contact-links a', {
-      y: 30,
+      y: 28,
       opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
+      duration: 0.85,
+      stagger: 0.09,
       ease: 'power3.out',
-      scrollTrigger: { trigger: '.contact', start: 'top 65%' }
+      scrollTrigger: { trigger: '.contact', start: 'top 68%' }
     });
 
-    // Smooth nav scroll
+    // Nav smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
         e.preventDefault();
         const target = document.querySelector(a.getAttribute('href'));
         if (target) {
           gsap.to(window, {
-            duration: 1.2,
+            duration: 1.25,
             scrollTo: { y: target, offsetY: 0 },
             ease: 'power3.inOut'
           });
