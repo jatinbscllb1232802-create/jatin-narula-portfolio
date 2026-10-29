@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jatin Narula | Arbitration · Dispute Resolution · Data Science</title>
+  <meta name="description" content="Portfolio of Jatin Narula — B.Sc. LL.B. (Hons.) Data Science | Arbitration, Mediation & Dispute Resolution specialist at NFSU Gandhinagar" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    :root {
+      --bg: #05050a;
+      --surface: #0c0c14;
+      --accent: #00f0ff;
+      --accent2: #ff00aa;
+      --accent3: #7b61ff;
+      --gold: #ffd700;
+      --text: #e8e8f0;
+      --muted: #8a8aa0;
+      --glass: rgba(12, 12, 20, 0.65);
+      --border: rgba(0, 240, 255, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transition: transform 0.15s ease;
+    }
+    .cursor-follower {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.25s ease, width 0.2s, height 0.2s;
+    }
+    .cursor.hover, .cursor-follower.hover {
+      transform: scale(2.5);
+    }
+
+    /* Particles background */
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(5,5,10,0.9), transparent);
+      backdrop-filter: blur(12px);
+      transition: all 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(5,5,10,0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding: 6rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ========== HERO ========== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 5rem;
+      overflow: hidden;
+    }
+    .hero-content {
+      max-width: 980px;
+      position: relative;
+    }
+    .glitch-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 40%, var(--accent2) 70%, var(--accent3) 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 8s ease infinite;
+      position: relative;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-name::before,
+    .hero-name::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-name::before {
+      left: 2px;
+      text-shadow: -2px 0 var(--accent2);
+      clip-path: inset(0 0 0 0);
+      animation: glitch1 3s infinite linear alternate-reverse;
+    }
+    .hero-name::after {
+      left: -2px;
+      text-shadow: 2px 0 var(--accent);
+      animation: glitch2 2.5s infinite linear alternate-reverse;
+    }
+    @keyframes glitch1 {
+      0%, 90%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      92% { clip-path: inset(20% 0 40% 0); transform: translate(-3px, 2px); }
+      94% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -1px); }
+      96% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); }
+    }
+    @keyframes glitch2 {
+      0%, 88%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      91% { clip-path: inset(50% 0 20% 0); transform: translate(3px, -2px); }
+      93% { clip-path: inset(5% 0 55% 0); transform: translate(-3px, 1px); }
+      95% { clip-path: inset(30% 0 40% 0); transform: translate(2px, 2px); }
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--muted);
+      margin: 1.5rem 0 2.5rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-tagline span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      position: relative;
+      padding: 0.95rem 2.1rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: 4px;
+      cursor: none;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      color: #05050a;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 50px rgba(0, 240, 255, 0.55);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2.2s infinite;
+    }
+    .scroll-hint .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: var(--accent);
+      top: -10%;
+      left: -5%;
+      animation: float1 18s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent2);
+      bottom: 10%;
+      right: -8%;
+      animation: float2 22s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 220px;
+      height: 220px;
+      background: var(--accent3);
+      top: 40%;
+      right: 15%;
+      animation: float3 15s ease-in-out infinite;
+    }
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, 60px) scale(1.1); }
+      66% { transform: translate(-30px, 20px) scale(0.95); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-50px, -40px) scale(1.15); }
+    }
+    @keyframes float3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -50px); }
+    }
+
+    /* ========== ABOUT ========== */
+    #about {
+      background: linear-gradient(180deg, transparent, rgba(0,240,255,0.03), transparent);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hexagon {
+      width: 280px;
+      height: 320px;
+      background: linear-gradient(145deg, rgba(0,240,255,0.12), rgba(123,97,255,0.08));
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid var(--border);
+      animation: pulseHex 6s ease-in-out infinite;
+    }
+    @keyframes pulseHex {
+      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 40px rgba(0,240,255,0.15); }
+      50% { transform: scale(1.05) rotate(3deg); box-shadow: 0 0 70px rgba(0,240,255,0.3); }
+    }
+    .hexagon-inner {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .hexagon-inner .big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hexagon-inner .small {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      letter-spacing: 0.05em;
+    }
+    .about-text h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.8rem;
+    }
+    .tag {
+      padding: 0.45rem 1rem;
+      background: rgba(0,240,255,0.08);
+      border: 1px solid rgba(0,240,255,0.2);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      transition: all 0.3s;
+    }
+    .tag:hover {
+      background: rgba(0,240,255,0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,240,255,0.2);
+    }
+
+    /* ========== EXPERIENCE ========== */
+    #experience {
+      background: radial-gradient(ellipse at 20% 50%, rgba(123,97,255,0.06), transparent 60%);
+    }
+    .timeline {
+      max-width: 900px;
+      margin: 3rem auto 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+      opacity: 0.4;
+    }
+    .exp-card {
+      position: relative;
+      margin-left: 60px;
+      margin-bottom: 2rem;
+      padding: 1.6rem 1.8rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(16px);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    .exp-card.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .exp-card:hover {
+      border-color: rgba(0,240,255,0.45);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 40px rgba(0,240,255,0.12);
+      transform: translateY(-6px) scale(1.01);
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      left: -48px;
+      top: 1.8rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 16px var(--accent);
+      border: 3px solid var(--bg);
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .exp-org {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .exp-date {
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      background: rgba(0,240,255,0.1);
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+    }
+    .exp-role {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+    .exp-points {
+      list-style: none;
+    }
+    .exp-points li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+      color: #b0b0c0;
+      line-height: 1.55;
+    }
+    .exp-points li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ========== MOOTS ========== */
+    #moots {
+      background: linear-gradient(180deg, transparent, rgba(255,0,170,0.03), transparent);
+    }
+    .moot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+    }
+    .moot-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateY(50px) rotateX(8deg);
+    }
+    .moot-card.visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(0);
+    }
+    .moot-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(0,240,255,0.08));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .moot-card:hover {
+      transform: translateY(-12px) rotateX(4deg) scale(1.02);
+      border-color: rgba(0,240,255,0.5);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0,240,255,0.15);
+    }
+    .moot-card:hover::before {
+      opacity: 1;
+    }
+    .moot-rank {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold), #ffaa00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.6rem;
+    }
+    .moot-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+    .moot-org {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ========== SKILLS ========== */
+    #skills {
+      background: radial-gradient(ellipse at 80% 30%, rgba(0,240,255,0.05), transparent 50%);
+    }
+    .skills-container {
+      max-width: 1000px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-group {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: all 0.4s;
+    }
+    .skill-group:hover {
+      border-color: rgba(0,240,255,0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    .skill-group h3 {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      text-transform: uppercase;
+    }
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .chip {
+      padding: 0.4rem 0.85rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #c0c0d0;
+      transition: all 0.3s;
+    }
+    .chip:hover {
+      background: rgba(0,240,255,0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* ========== POSITIONS & MORE ========== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+    }
+    .info-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: all 0.4s;
+    }
+    .info-card:hover {
+      border-color: rgba(123,97,255,0.4);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    .info-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent3);
+    }
+    .info-list {
+      list-style: none;
+    }
+    .info-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.92rem;
+      color: #b8b8c8;
+      line-height: 1.5;
+    }
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+    .info-list strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ========== CONTACT ========== */
+    #contact {
+      text-align: center;
+      background: radial-gradient(ellipse at center, rgba(0,240,255,0.08), transparent 60%);
+    }
+    .contact-box {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+    }
+    .contact-box h2 {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.05rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .contact-link:hover {
+      background: rgba(0,240,255,0.1);
+      border-color: var(--border);
+      color: var(--accent);
+      transform: translateX(6px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .about-grid, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .about-visual {
+        height: 280px;
+      }
+      nav {
+        padding: 1rem 1.5rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+      section {
+        padding: 4rem 1.5rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-name {
+        font-size: 2.6rem;
+      }
+      .exp-card {
+        margin-left: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <nav id="navbar">
+    <div class="logo">JN · ARBITRATION</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#moots">Moots</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#more">More</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-content">
+      <div class="glitch-wrap">
+        <h1 class="hero-name" data-text="JATIN NARULA">JATIN NARULA</h1>
+      </div>
+      <p class="hero-tagline">
+        Semester VII · <span>B.Sc. LL.B. (Hons.) Data Science</span><br />
+        Arbitration · Mediation · Dispute Resolution · Company Law<br />
+        <span>NFSU Gandhinagar</span>
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="hexagon">
+          <div class="hexagon-inner">
+            <div class="big">VII</div>
+            <div class="small">Semester</div>
+            <div class="big" style="font-size:1.8rem;margin-top:1rem">NFSU</div>
+            <div class="small">Gandhinagar</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">// About</div>
+        <h2>Building the future of<br />Dispute Resolution</h2>
+        <p>
+          I’m a dual-degree student at the National Forensic Sciences University, combining legal rigor with data science. My focus sits at the intersection of <strong style="color:var(--accent)">Arbitration, Mediation & Insolvency</strong> — areas where precision, strategy and technology collide.
+        </p>
+        <p>
+          From assisting arbitrators in domestic ad-hoc proceedings to drafting Section 34 challenges and attending DIAC hearings, I’ve immersed myself in real-world dispute resolution. I also hold a 40-hour Supreme Court Mediation certification and am enrolled in Khaitan & Co.’s Practitioner’s Guide to Arbitration.
+        </p>
+        <div class="interest-tags">
+          <span class="tag">Arbitration Law</span>
+          <span class="tag">Mediation</span>
+          <span class="tag">Company Law</span>
+          <span class="tag">Constitutional Law</span>
+          <span class="tag">Insolvency & Bankruptcy</span>
+          <span class="tag">Data Science</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label" style="text-align:center">// Work Experience</div>
+    <h2 style="text-align:center;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:0.5rem">Where the real work happens</h2>
+    <p style="text-align:center;color:var(--muted);max-width:560px;margin:0 auto 1rem">Internships across top chambers, law firms and arbitration centres in New Delhi.</p>
+
+    <div class="timeline">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-org">Phoenix Legal, New Delhi</div>
+          <div class="exp-date">Upcoming</div>
+        </div>
+        <div class="exp-role">Upcoming Internship</div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-org">Goyel & Goyal, New Delhi</div>
+          <div class="exp-date">Jul 2026</div>
+        </div>
+        <div class="exp-role">Arbitration & Litigation Intern</div>
+        <ul class="exp-points">
+          <li>Assisted arbitrator in drafting orders & awards in domestic ad-hoc arbitration</li>
+          <li>Drafted Section 34 petition & reply in airport retail concession termination challenge</li>
+          <li>Bail briefs under BNSS (economic offences, cyber fraud, NDPS) + interlocutory applications</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-org">Khurana & Khurana, New Delhi</div>
+          <div class="exp-date">Jan 2026</div>
+        </div>
+        <div class="exp-role">IP & Arbitration Intern</div>
+        <ul class="exp-points">
+          <li>Parawise reply to Section 34 petition challenging arbitral award (software services)</li>
+          <li>Researched grounds under Sections 34 & 28(3) A&C Act + trademark opposition/rectification</li>
+          <li>Commercial litigation, RERA-CPA overlap & civil procedure research</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-org">Office of Mrs. Malvika Trivedi, Senior Advocate, SCI</div>
+          <div class="exp-date">Dec 2025</div>
+        </div>
+        <div class="exp-role">Research Intern</div>
+        <ul class="exp-points">
+          <li>Arbitration research before DHC — interim measures (S.9) & appointment (S.11) A&C Act</li>
+          <li>Trademark infringement, corporate oppression (NCLAT), land acquisition & IBC-CPA matters</li>
+          <li>Briefed findings directly to the Senior Advocate</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-org">Associated Law Offices, New Delhi</div>
+          <div class="exp-date">Jun 2025</div>
+        </div>
+        <div class="exp-role">Litigation & Arbitration Intern</div>
+        <ul class="exp-points">
+          <li>Attended & assisted arbitration proceedings at Delhi International Arbitration Centre (DIAC)</li>
+          <li>Drafted probate petition, NCDRC revision, commercial eviction pleadings</li>
+          <li>Section 34 challenge analysis + CPC & Limitation Act research</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-org">Zenith Law Chambers · Adv. Amit Kumar · D.P. Gupta & Co.</div>
+          <div class="exp-date">2024</div>
+        </div>
+        <div class="exp-role">Earlier Internships</div>
+        <ul class="exp-points">
+          <li>Arbitration cross-examination + CPA replies & written submissions</li>
+          <li>Trademark Examination Reports & applications under TM Act</li>
+          <li>Criminal matters at Delhi High Court under BNS/CrPC</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOOTS -->
+  <section id="moots">
+    <div class="section-label" style="text-align:center">// Moot Court & Achievements</div>
+    <h2 style="text-align:center;font-size:clamp(2rem,4vw,2.8rem)">Podium finishes & international stages</h2>
+
+    <div class="moot-grid">
+      <div class="moot-card">
+        <div class="moot-rank">5ᵗʰ</div>
+        <div class="moot-title">1st National Virtual Judgment Writing & Judicial Reasoning Competition</div>
+        <div class="moot-org">Amity University, Bengaluru · 2026 · out of 63 teams</div>
+      </div>
+      <div class="moot-card">
+        <div class="moot-rank">3ʳᵈ</div>
+        <div class="moot-title">Best Memorial (Respondent)</div>
+        <div class="moot-org">11th NLIU-Justice R.K. Tankha Memorial International Arbitration Moot · NLIU Bhopal · 2026</div>
+      </div>
+      <div class="moot-card">
+        <div class="moot-rank">5ᵗʰ</div>
+        <div class="moot-title">Reframers’ Assembly (Amend Your Constitution)</div>
+        <div class="moot-org">1st Dr. Shankar Dayal Sharma Pro Bono Conclave · University of Lucknow · 2025</div>
+      </div>
+      <div class="moot-card">
+        <div class="moot-rank">INT’L</div>
+        <div class="moot-title">3rd RMLNLU – S&A Law Offices International Construction Arbitration Moot</div>
+        <div class="moot-org">Represented NFSU · Dr. RMLNLU · Feb 2025</div>
+      </div>
+      <div class="moot-card">
+        <div class="moot-rank">3ʳᵈ</div>
+        <div class="moot-title">Speaker Ranking</div>
+        <div class="moot-org">5th Intra Moot Court Competition, NFSU · Oct 2025 · out of 64</div>
+      </div>
+      <div class="moot-card">
+        <div class="moot-rank">10ᵗʰ</div>
+        <div class="moot-title">Speaker Ranking</div>
+        <div class="moot-org">4th Intra Moot Court Competition, NFSU · Oct 2024 · out of 42</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label" style="text-align:center">// Skills & Toolkit</div>
+    <h2 style="text-align:center;font-size:clamp(2rem,4vw,2.8rem)">Legal + Tech arsenal</h2>
+
+    <div class="skills-container">
+      <div class="skill-group">
+        <h3>Legal Craft</h3>
+        <div class="skill-chips">
+          <span class="chip">Legal Research</span>
+          <span class="chip">Plaint Drafting</span>
+          <span class="chip">Contract Drafting</span>
+          <span class="chip">Case Analysis</span>
+          <span class="chip">Arbitration Orders & Awards</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Research Platforms</h3>
+        <div class="skill-chips">
+          <span class="chip">Jus Mundi</span>
+          <span class="chip">Kluwer Arbitration</span>
+          <span class="chip">SCC Online</span>
+          <span class="chip">Manupatra</span>
+          <span class="chip">LexisNexis</span>
+          <span class="chip">HeinOnline</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tech & Design</h3>
+        <div class="skill-chips">
+          <span class="chip">Python</span>
+          <span class="chip">HTML / CSS / XML</span>
+          <span class="chip">Canva</span>
+          <span class="chip">Adobe Photoshop</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>ADR Training</h3>
+        <div class="skill-chips">
+          <span class="chip">40-Hr SC Mediation</span>
+          <span class="chip">Khaitan & Co. Arbitration Course</span>
+          <span class="chip">English & Hindi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section id="more">
+    <div class="section-label" style="text-align:center">// Beyond the Classroom</div>
+    <h2 style="text-align:center;font-size:clamp(2rem,4vw,2.8rem)">Leadership · Publications · Impact</h2>
+
+    <div class="two-col">
+      <div class="info-card">
+        <h3>Positions of Responsibility</h3>
+        <ul class="info-list">
+          <li><strong>Student Advisor</strong> — Pro Bono Club & Legal Assistance Cell (AY 2026-27)</li>
+          <li><strong>Legal Assistance Cell Head</strong> — Pro Bono Club (AY 2025-26)</li>
+          <li><strong>Executive Member</strong> — Internship Assistance Cell (AY 2024-25)</li>
+          <li><strong>Executive Member</strong> — Pro Bono Club (AY 2024-25)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Awards & Publications</h3>
+        <ul class="info-list">
+          <li><strong>Prof. (Dr.) Bharti Award</strong> — Best Podcast, 4th Prof. V.S. Mallar Memorial Legal Aid Competition 2025</li>
+          <li><strong>Prof. T.V. Subba Rao Best Emerging Team</strong> — 3rd Mallar Memorial 2024</li>
+          <li>Paper: “Contempt of Court And Its Usability With The Latest Case Laws” — JLRJS 2023</li>
+          <li>Paper: “Competition Law And CCI: An Overview” — Jus Corpus 2023</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box">
+      <div class="section-label">// Let’s Connect</div>
+      <h2>Ready to collaborate?</h2>
+      <p>Open to arbitration internships, research collaborations, mediation opportunities and conversations about the future of dispute resolution.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:jatinnarula0606@gmail.com">✉ jatinnarula0606@gmail.com</a>
+        <a class="contact-link" href="mailto:jatin.bscllb1232802@nfsu.ac.in">✉ jatin.bscllb1232802@nfsu.ac.in</a>
+        <a class="contact-link" href="tel:+918077191029">☎ +91-8077191029</a>
+        <a class="contact-link" href="https://www.linkedin.com" target="_blank" rel="noopener">in LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Designed & built with chaotic energy · Jatin Narula © 2026
+  </footer>
+
+  <script>
+    // Particles
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 55, density: { enable: true, value_area: 900 } },
+        color: { value: ['#00f0ff', '#ff00aa', '#7b61ff'] },
+        shape: { type: 'circle' },
+        opacity: { value: 0.35, random: true },
+        size: { value: 2.5, random: true },
+        line_linked: {
+          enable: true,
+          distance: 140,
+          color: '#00f0ff',
+          opacity: 0.12,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 1.1,
+          direction: 'none',
+          random: true,
+          straight: false,
+          out_mode: 'out',
+          bounce: false
+        }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: { enable: true, mode: 'grab' },
+          onclick: { enable: true, mode: 'push' },
+          resize: true
+        },
+        modes: {
+          grab: { distance: 140, line_linked: { opacity: 0.35 } },
+          push: { particles_nb: 3 }
+        }
+      },
+      retina_detect: true
+    });
+
+    // Custom cursor
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor-follower');
+    let mouseX = 0, mouseY = 0;
+    let followerX = 0, followerY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`;
+    });
+
+    function animateFollower() {
+      followerX += (mouseX - followerX) * 0.12;
+      followerY += (mouseY - followerY) * 0.12;
+      follower.style.transform = `translate(${followerX - 20}px, ${followerY - 20}px)`;
+      requestAnimationFrame(animateFollower);
+    }
+    animateFollower();
+
+    // Cursor hover states
+    document.querySelectorAll('a, .btn, .tag, .chip, .moot-card, .exp-card, .skill-group').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.add('hover');
+        follower.classList.add('hover');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hover');
+        follower.classList.remove('hover');
+      });
+    });
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // GSAP ScrollTrigger animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance
+    gsap.from('.hero-name', { duration: 1.2, y: 80, opacity: 0, ease: 'power4.out', delay: 0.2 });
+    gsap.from('.hero-tagline', { duration: 1, y: 40, opacity: 0, ease: 'power3.out', delay: 0.5 });
+    gsap.from('.hero-cta', { duration: 1, y: 30, opacity: 0, ease: 'power3.out', delay: 0.75 });
+
+    // Experience cards
+    gsap.utils.toArray('.exp-card').forEach((card, i) => {
+      gsap.to(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 1,
+        x: 0,
+        duration: 0.7,
+        delay: i * 0.08,
+        ease: 'power3.out',
+        onComplete: () => card.classList.add('visible')
+      });
+    });
+
+    // Moot cards
+    gsap.utils.toArray('.moot-card').forEach((card, i) => {
+      gsap.to(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 88%',
+          toggleActions: 'play none none none'
+        },
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        duration: 0.8,
+        delay: i * 0.1,
+        ease: 'power3.out',
+        onComplete: () => card.classList.add('visible')
+      });
+    });
+
+    // Skill groups
+    gsap.utils.toArray('.skill-group').forEach((el, i) => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.6,
+        delay: i * 0.1,
+        ease: 'power2.out'
+      });
+    });
+
+    // About section
+    gsap.from('.hexagon', {
+      scrollTrigger: { trigger: '#about', start: 'top 70%' },
+      scale: 0.7,
+      opacity: 0,
+      duration: 1.1,
+      ease: 'back.out(1.4)'
+    });
+    gsap.from('.about-text', {
+      scrollTrigger: { trigger: '#about', start: 'top 70%' },
+      x: 60,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out'
+    });
+
+    // Contact
+    gsap.from('.contact-box', {
+      scrollTrigger: { trigger: '#contact', start: 'top 75%' },
+      y: 50,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'power3.out'
+    });
+  </script>
+</body>
+</html>
