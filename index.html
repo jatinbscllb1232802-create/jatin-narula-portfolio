@@ -13,15 +13,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
   <style>
     :root {
-      --bg: #070605;
-      --surface: #11100e;
-      --surface-2: #181612;
-      --ink: #f3ece3;
-      --muted: #8c8478;
-      --gold: #c9a227;
-      --gold-soft: #d8bc6a;
-      --line: rgba(201,162,39,0.16);
-      --line-strong: rgba(201,162,39,0.32);
+      --bg: #0b1220;
+      --surface: #121a2b;
+      --surface-2: #182234;
+      --ink: #f0ebe3;
+      --muted: #8b9bb0;
+      --accent: #c4784a;
+      --accent-soft: #d4926a;
+      --accent-dim: rgba(196, 120, 74, 0.14);
+      --line: rgba(196, 120, 74, 0.18);
+      --line-strong: rgba(196, 120, 74, 0.38);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,17 +40,17 @@
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
       pointer-events: none;
       z-index: 9990;
-      opacity: 0.5;
+      opacity: 0.45;
     }
 
     .cursor {
       position: fixed;
       width: 8px;
       height: 8px;
-      background: var(--gold);
+      background: var(--accent);
       border-radius: 50%;
       pointer-events: none;
       z-index: 10000;
@@ -60,7 +61,7 @@
       position: fixed;
       width: 42px;
       height: 42px;
-      border: 1px solid rgba(201,162,39,0.5);
+      border: 1px solid rgba(196,120,74,0.5);
       border-radius: 50%;
       pointer-events: none;
       z-index: 9999;
@@ -70,8 +71,8 @@
     .cursor-ring.grow {
       width: 68px;
       height: 68px;
-      border-color: var(--gold-soft);
-      background: rgba(201,162,39,0.07);
+      border-color: var(--accent-soft);
+      background: rgba(196,120,74,0.08);
     }
 
     .progress {
@@ -80,7 +81,7 @@
       left: 0;
       height: 1.5px;
       width: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
       transform: scaleX(0);
       transform-origin: left;
       z-index: 1000;
@@ -122,7 +123,7 @@
     }
     .nav-links a:hover { opacity: 1; }
 
-    /* ========== HERO ========== */
+    /* HERO */
     .hero {
       min-height: 100vh;
       display: grid;
@@ -135,8 +136,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 90% 70% at 70% -10%, rgba(201,162,39,0.09) 0%, transparent 55%),
-        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(201,162,39,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse 90% 70% at 75% -15%, rgba(196,120,74,0.11) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 45% at 5% 95%, rgba(30,60,110,0.35) 0%, transparent 50%),
         var(--bg);
     }
     .hero-main {
@@ -153,7 +154,7 @@
       font-size: 0.66rem;
       letter-spacing: 0.38em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 1.8rem;
       opacity: 0;
     }
@@ -202,15 +203,16 @@
       line-height: 1.8;
     }
     .hero-meta span {
-      color: var(--gold-soft);
+      color: var(--accent-soft);
     }
 
-    /* ========== CREDENTIALS STRIP ========== */
+    /* CREDS */
     .creds {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
+      background: rgba(18,26,43,0.5);
     }
     .cred {
       padding: 2.8rem 2rem;
@@ -219,12 +221,12 @@
       transition: background 0.4s;
     }
     .cred:last-child { border-right: none; }
-    .cred:hover { background: rgba(201,162,39,0.04); }
+    .cred:hover { background: var(--accent-dim); }
     .cred-num {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       font-size: clamp(2rem, 4vw, 3rem);
-      color: var(--gold);
+      color: var(--accent);
       letter-spacing: -0.03em;
       line-height: 1;
       margin-bottom: 0.6rem;
@@ -237,7 +239,7 @@
       color: var(--muted);
     }
 
-    /* ========== APPROACH ========== */
+    /* APPROACH */
     .approach {
       padding: 9rem 4rem;
       display: grid;
@@ -252,7 +254,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       position: sticky;
       top: 8rem;
     }
@@ -268,11 +270,11 @@
       transform: translateY(30px);
     }
     .approach-body .accent {
-      color: var(--gold-soft);
+      color: var(--accent-soft);
       font-style: italic;
     }
 
-    /* ========== EXPERIENCE ========== */
+    /* EXPERIENCE */
     .exp-section {
       position: relative;
       padding: 6rem 0 4rem;
@@ -289,7 +291,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 0.7rem;
     }
     .exp-intro h2 {
@@ -331,13 +333,13 @@
     .exp-card:hover {
       border-color: var(--line-strong);
       transform: translateY(-8px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.35);
     }
     .exp-card .num {
       font-family: 'Syne', sans-serif;
       font-size: 0.72rem;
       letter-spacing: 0.18em;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 2rem;
     }
     .exp-card .org {
@@ -351,7 +353,7 @@
     .exp-card .role {
       font-size: 1rem;
       font-style: italic;
-      color: var(--gold-soft);
+      color: var(--accent-soft);
       margin-bottom: 0.4rem;
     }
     .exp-card .date {
@@ -369,7 +371,7 @@
     .exp-card li {
       font-size: 0.98rem;
       line-height: 1.55;
-      color: #b5ada0;
+      color: #a8b4c4;
       margin-bottom: 0.65rem;
       padding-left: 1rem;
       position: relative;
@@ -381,14 +383,14 @@
       top: 0.65em;
       width: 6px;
       height: 1px;
-      background: var(--gold);
+      background: var(--accent);
     }
 
-    /* ========== DIVIDER QUOTE ========== */
+    /* QUOTE */
     .quote-band {
       padding: 8rem 4rem;
       text-align: center;
-      background: linear-gradient(180deg, transparent, rgba(201,162,39,0.03), transparent);
+      background: linear-gradient(180deg, transparent, rgba(196,120,74,0.04), transparent);
       position: relative;
     }
     .quote-band blockquote {
@@ -405,11 +407,11 @@
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-top: 2rem;
     }
 
-    /* ========== MOOTS ========== */
+    /* MOOTS */
     .moots {
       padding: 7rem 4rem 9rem;
       max-width: 1100px;
@@ -423,7 +425,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 0.9rem;
     }
     .moots-head h2 {
@@ -444,7 +446,7 @@
     }
     .moot-item:last-child { border-bottom: 1px solid var(--line); }
     .moot-item:hover {
-      background: rgba(201,162,39,0.03);
+      background: var(--accent-dim);
       padding-left: 1rem;
       padding-right: 1rem;
     }
@@ -452,7 +454,7 @@
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       font-size: 1.8rem;
-      color: var(--gold);
+      color: var(--accent);
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
@@ -469,11 +471,12 @@
       font-style: italic;
     }
 
-    /* ========== TWO COL: TRAINING + LEADERSHIP ========== */
+    /* SPLIT */
     .split {
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-top: 1px solid var(--line);
+      background: var(--surface);
     }
     .split-block {
       padding: 5.5rem 4rem;
@@ -485,7 +488,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 1.8rem;
     }
     .split-block h2 {
@@ -499,7 +502,7 @@
     .split-item {
       margin-bottom: 1.8rem;
       padding-bottom: 1.8rem;
-      border-bottom: 1px solid rgba(201,162,39,0.1);
+      border-bottom: 1px solid rgba(196,120,74,0.12);
     }
     .split-item:last-child {
       margin-bottom: 0;
@@ -520,7 +523,7 @@
       line-height: 1.45;
     }
 
-    /* ========== CONTACT ========== */
+    /* CONTACT */
     .contact {
       min-height: 90vh;
       display: flex;
@@ -536,7 +539,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--accent);
       margin-bottom: 1.8rem;
     }
     .contact h2 {
@@ -578,7 +581,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: var(--gold);
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
@@ -586,7 +589,7 @@
     }
     .contact-links a:hover {
       color: var(--bg);
-      border-color: var(--gold);
+      border-color: var(--accent);
     }
     .contact-links a:hover::before {
       transform: scaleX(1);
@@ -600,7 +603,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
-      border-top: 1px solid rgba(201,162,39,0.1);
+      border-top: 1px solid rgba(196,120,74,0.12);
     }
 
     @media (max-width: 960px) {
@@ -654,7 +657,6 @@
     </ul>
   </nav>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-main">
@@ -673,7 +675,6 @@
     </div>
   </section>
 
-  <!-- CREDENTIALS -->
   <section class="creds">
     <div class="cred">
       <div class="cred-num">08</div>
@@ -693,7 +694,6 @@
     </div>
   </section>
 
-  <!-- APPROACH -->
   <section class="approach" id="approach">
     <div class="approach-label">Approach</div>
     <div class="approach-body">
@@ -703,14 +703,13 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
   <section class="exp-section" id="experience">
     <div class="exp-intro">
       <div>
         <div class="label">Selected Experience</div>
         <h2>Chambers, firms<br>& centres</h2>
       </div>
-      <div class="hint">Scroll horizontally →</div>
+      <div class="hint">Scroll or drag →</div>
     </div>
     <div class="exp-track-wrap">
       <div class="exp-track" id="expTrack">
@@ -723,7 +722,6 @@
             <li>Upcoming internship focused on commercial arbitration and dispute resolution practice.</li>
           </ul>
         </article>
-
         <article class="exp-card">
           <div class="num">02 — July 2026</div>
           <div class="org">Goyel & Goyal</div>
@@ -735,7 +733,6 @@
             <li>Prepared bail briefs under BNSS in economic offences and cyber fraud matters.</li>
           </ul>
         </article>
-
         <article class="exp-card">
           <div class="num">03 — January 2026</div>
           <div class="org">Khurana & Khurana</div>
@@ -747,7 +744,6 @@
             <li>Trademark opposition, rectification, and commercial litigation under the Commercial Courts Act.</li>
           </ul>
         </article>
-
         <article class="exp-card">
           <div class="num">04 — December 2025</div>
           <div class="org">Mrs. Malvika Trivedi</div>
@@ -759,7 +755,6 @@
             <li>Chronologies for Supreme Court matters on land acquisition, IBC-CPA overlap, and SLPs for bail.</li>
           </ul>
         </article>
-
         <article class="exp-card">
           <div class="num">05 — June 2025</div>
           <div class="org">Associated Law Offices</div>
@@ -771,7 +766,6 @@
             <li>Case analysis on a Section 34 challenge and civil appeals on mandatory injunctions.</li>
           </ul>
         </article>
-
         <article class="exp-card">
           <div class="num">06 — 2024</div>
           <div class="org">Earlier Chambers</div>
@@ -787,7 +781,6 @@
     </div>
   </section>
 
-  <!-- QUOTE BAND -->
   <section class="quote-band">
     <blockquote>
       “From the drafting of an award to the architecture of a Section 34 challenge — the discipline is the same: clarity under pressure.”
@@ -795,13 +788,11 @@
     <div class="attr">On the practice of arbitration</div>
   </section>
 
-  <!-- MOOTS -->
   <section class="moots" id="moots">
     <div class="moots-head">
       <div class="label">Moot Court & Recognition</div>
       <h2>Podium finishes and<br>international stages</h2>
     </div>
-
     <div class="moot-item">
       <div class="moot-rank">5ᵗʰ</div>
       <div class="moot-body">
@@ -839,7 +830,6 @@
     </div>
   </section>
 
-  <!-- SPLIT: TRAINING + LEADERSHIP -->
   <section class="split">
     <div class="split-block">
       <div class="label">Specialised Training</div>
@@ -875,7 +865,6 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="label">Contact</div>
     <h2>Let’s talk.</h2>
@@ -892,7 +881,6 @@
   <script>
     gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-    // Cursor
     const cursor = document.getElementById('cursor');
     const ring = document.getElementById('cursorRing');
     let mx = 0, my = 0, rx = 0, ry = 0;
@@ -911,95 +899,77 @@
       el.addEventListener('mouseleave', () => { cursor.classList.remove('grow'); ring.classList.remove('grow'); });
     });
 
-    // Progress
     gsap.to('#progress', {
-      scaleX: 1,
-      ease: 'none',
+      scaleX: 1, ease: 'none',
       scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
     });
 
-    // Hero
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
     tl.to('.hero-eyebrow', { opacity: 1, duration: 1, delay: 0.2 })
       .to('.hero-title .line span', { y: 0, duration: 1.3, stagger: 0.12 }, '-=0.6')
       .to('.hero-sub', { opacity: 1, duration: 1 }, '-=0.7')
       .to('.hero-meta', { opacity: 1, duration: 1 }, '-=0.8');
 
-    // Creds
     gsap.from('.cred', {
       y: 40, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out',
       scrollTrigger: { trigger: '.creds', start: 'top 85%' }
     });
 
-    // Approach paragraphs
     gsap.to('.approach-body p', {
       opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power3.out',
       scrollTrigger: { trigger: '.approach', start: 'top 70%' }
     });
 
-    // Horizontal drag/scroll for experience
     const track = document.getElementById('expTrack');
     let isDown = false, startX, scrollLeft;
-
-    // Mouse drag
-    track.parentElement.addEventListener('mousedown', e => {
+    const wrap = track.parentElement;
+    wrap.style.overflowX = 'auto';
+    wrap.style.scrollbarWidth = 'none';
+    wrap.addEventListener('mousedown', e => {
       isDown = true;
-      startX = e.pageX - track.parentElement.offsetLeft;
-      scrollLeft = track.parentElement.scrollLeft;
+      startX = e.pageX - wrap.offsetLeft;
+      scrollLeft = wrap.scrollLeft;
     });
-    track.parentElement.addEventListener('mouseleave', () => isDown = false);
-    track.parentElement.addEventListener('mouseup', () => isDown = false);
-    track.parentElement.addEventListener('mousemove', e => {
+    wrap.addEventListener('mouseleave', () => isDown = false);
+    wrap.addEventListener('mouseup', () => isDown = false);
+    wrap.addEventListener('mousemove', e => {
       if (!isDown) return;
       e.preventDefault();
-      const x = e.pageX - track.parentElement.offsetLeft;
-      track.parentElement.scrollLeft = scrollLeft - (x - startX);
+      const x = e.pageX - wrap.offsetLeft;
+      wrap.scrollLeft = scrollLeft - (x - startX);
     });
-
-    // Also allow native horizontal scroll via wheel when over the track
-    track.parentElement.addEventListener('wheel', e => {
+    wrap.addEventListener('wheel', e => {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
-        track.parentElement.scrollLeft += e.deltaY;
+        wrap.scrollLeft += e.deltaY;
       }
     }, { passive: false });
 
-    // Make track-wrap scrollable
-    document.querySelector('.exp-track-wrap').style.overflowX = 'auto';
-    document.querySelector('.exp-track-wrap').style.scrollbarWidth = 'none';
-    document.querySelector('.exp-track-wrap').style.msOverflowStyle = 'none';
-
-    // Cards entrance
     gsap.from('.exp-card', {
       y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out',
       scrollTrigger: { trigger: '.exp-track', start: 'top 80%' }
     });
 
-    // Quote
     gsap.from('.quote-band blockquote, .quote-band .attr', {
       y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out',
       scrollTrigger: { trigger: '.quote-band', start: 'top 75%' }
     });
 
-    // Moots
     gsap.from('.moot-item', {
       y: 30, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out',
       scrollTrigger: { trigger: '.moots', start: 'top 75%' }
     });
 
-    // Split blocks
     gsap.from('.split-block', {
       y: 40, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
       scrollTrigger: { trigger: '.split', start: 'top 75%' }
     });
 
-    // Contact
     gsap.from('.contact .label, .contact h2, .contact p, .contact-links a', {
       y: 35, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out',
       scrollTrigger: { trigger: '.contact', start: 'top 70%' }
     });
 
-    // Nav smooth
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
         e.preventDefault();
