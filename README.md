@@ -1,21 +1,26 @@
-# Jatin Narula — Arbitration Portfolio
+# Jatin Narula — Portfolio
 
-Cinematic, scroll-driven portfolio focused entirely on **Arbitration, Mediation & Dispute Resolution**.
+Premium personal portfolio for **Jatin Narula**  
+Arbitration · Dispute Resolution · Mediation · Insolvency
 
 ## Live
-Enable GitHub Pages (Settings → Pages → Deploy from `main` / root)  
-Then visit: `https://jatinbscllb1232802-create.github.io/jatin-narula-portfolio/`
 
-## What you get
-- Full-viewport hero with large typography reveal
-- Word-by-word statement that lights up as you scroll
-- Horizontal pin-scroll experience panels (the “reel” feel)
-- Elegant moot ranking list with hover states
-- Supreme Court Mediation + Khaitan & Co. training section
-- Minimal, refined contact
-- Custom gold cursor + progress bar
-- Pure GSAP + ScrollTrigger (no frameworks)
+**https://jatinbscllb1232802-create.github.io/jatin-narula-portfolio/**
 
-## Design language
-Dark, quiet, gold accents. Editorial serif + modern sans.  
-Zero tech/data-science aesthetic. Pure arbitration identity.
+If the link does not load, enable GitHub Pages:  
+Repo → Settings → Pages → Deploy from branch `main` / root → Save.
+
+## Design
+
+- Midnight navy + warm ivory + champagne brass + burgundy accents
+- Editorial serif (Cormorant Garamond) + refined sans (Outfit)
+- Cinematic loader, name reveal, scroll-triggered timeline
+- Interactive interest cards with 3D tilt
+- Expandable experience timeline
+- Magazine-style publications layout
+- Glass navigation, custom cursor, progress indicator
+- Fully responsive; respects `prefers-reduced-motion`
+
+## Stack
+
+Single `index.html` · GSAP 3 + ScrollTrigger · Google Fonts · No build step
