@@ -1,982 +1,1289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jatin Narula — Arbitration & Dispute Resolution</title>
-  <meta name="description" content="Jatin Narula — commercial arbitration, mediation and strategic dispute resolution." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-  <style>
-    :root {
-      --bg: #0b1220;
-      --surface: #121a2b;
-      --surface-2: #182234;
-      --ink: #f0ebe3;
-      --muted: #8b9bb0;
-      --accent: #c4784a;
-      --accent-soft: #d4926a;
-      --accent-dim: rgba(196, 120, 74, 0.14);
-      --line: rgba(196, 120, 74, 0.18);
-      --line-strong: rgba(196, 120, 74, 0.38);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jatin Narula — Arbitration & Dispute Resolution</title>
+<meta name="description" content="Personal portfolio of Jatin Narula — law student focused on commercial arbitration, dispute resolution, mediation and insolvency." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<style>
+:root{
+  --bg:#07090f;
+  --bg-elev:#0e121c;
+  --bg-soft:#141a28;
+  --ivory:#f4efe6;
+  --ivory-dim:#c9c2b4;
+  --muted:#8a8490;
+  --brass:#c4a574;
+  --brass-soft:#d4b896;
+  --brass-dim:rgba(196,165,116,.14);
+  --burgundy:#6b2c3e;
+  --burgundy-soft:#8a3d52;
+  --line:rgba(196,165,116,.16);
+  --line-strong:rgba(196,165,116,.32);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{
+  background:var(--bg);
+  color:var(--ivory);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.loading{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: auto; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      overflow-x: hidden;
-      cursor: none;
-      -webkit-font-smoothing: antialiased;
-    }
+/* Grain */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9990;opacity:.5;
+}
 
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9990;
-      opacity: 0.45;
-    }
+/* Loader */
+.loader{
+  position:fixed;inset:0;z-index:10001;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1.5rem;
+}
+.loader-mark{
+  font-family:var(--serif);
+  font-size:2.4rem;font-weight:600;
+  letter-spacing:.12em;
+  color:var(--brass);
+}
+.loader-bar{
+  width:120px;height:1px;background:var(--line);
+  position:relative;overflow:hidden;
+}
+.loader-bar span{
+  position:absolute;left:0;top:0;height:100%;width:0;
+  background:var(--brass);
+}
 
-    .cursor {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 10000;
-      mix-blend-mode: difference;
-      transition: transform 0.18s cubic-bezier(0.22,1,0.36,1);
-    }
-    .cursor-ring {
-      position: fixed;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(196,120,74,0.5);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transition: width 0.35s, height 0.35s, background 0.35s, border-color 0.35s;
-    }
-    .cursor.grow { transform: scale(3); }
-    .cursor-ring.grow {
-      width: 68px;
-      height: 68px;
-      border-color: var(--accent-soft);
-      background: rgba(196,120,74,0.08);
-    }
+/* Cursor */
+.cursor,.cursor-ring{
+  position:fixed;pointer-events:none;z-index:10000;
+  border-radius:50%;
+  transition:width .3s,height .3s,background .3s,border-color .3s,opacity .3s;
+}
+.cursor{
+  width:6px;height:6px;background:var(--brass);
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid rgba(196,165,116,.45);
+}
+.cursor.hover{transform:scale(4)}
+.cursor-ring.hover{
+  width:56px;height:56px;
+  border-color:var(--brass-soft);
+  background:rgba(196,165,116,.06);
+}
+@media (max-width:900px){.cursor,.cursor-ring{display:none}}
 
-    .progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 1.5px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
-      transform: scaleX(0);
-      transform-origin: left;
-      z-index: 1000;
-    }
+/* Progress */
+.progress{
+  position:fixed;top:0;left:0;height:1.5px;width:100%;
+  background:linear-gradient(90deg,var(--brass),var(--brass-soft));
+  transform:scaleX(0);transform-origin:left;z-index:1000;
+}
 
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 1.9rem 4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      mix-blend-mode: difference;
-    }
-    .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: 0.82rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-    .nav-links {
-      display: flex;
-      gap: 2.6rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.66rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      opacity: 0.5;
-      transition: opacity 0.3s;
-    }
-    .nav-links a:hover { opacity: 1; }
+/* Nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.4rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,backdrop-filter .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(7,9,15,.78);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--line);
+}
+.nav-logo{
+  font-family:var(--serif);
+  font-size:1.35rem;font-weight:600;
+  letter-spacing:.04em;
+  color:var(--ivory);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--brass)}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-size:.72rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ivory-dim);text-decoration:none;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-4px;
+  width:0;height:1px;background:var(--brass);
+  transition:width .35s cubic-bezier(.22,1,.36,1);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--ivory)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-toggle{
+  display:none;background:none;border:none;cursor:pointer;
+  width:28px;height:20px;position:relative;
+}
+.nav-toggle span{
+  display:block;height:1px;background:var(--ivory);
+  position:absolute;left:0;right:0;
+  transition:transform .3s,opacity .3s;
+}
+.nav-toggle span:nth-child(1){top:0}
+.nav-toggle span:nth-child(2){top:50%;transform:translateY(-50%)}
+.nav-toggle span:nth-child(3){bottom:0}
+.nav-toggle.open span:nth-child(1){top:50%;transform:translateY(-50%) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){bottom:50%;transform:translateY(50%) rotate(-45deg)}
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:99;
+  background:rgba(7,9,15,.96);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--serif);font-size:2rem;
+  color:var(--ivory);text-decoration:none;
+  transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--brass)}
 
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      padding: 0 4rem 3.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 90% 70% at 75% -15%, rgba(196,120,74,0.11) 0%, transparent 55%),
-        radial-gradient(ellipse 55% 45% at 5% 95%, rgba(30,60,110,0.35) 0%, transparent 50%),
-        var(--bg);
-    }
-    .hero-main {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding-bottom: 2rem;
-      position: relative;
-      z-index: 2;
-      max-width: 1100px;
-    }
-    .hero-eyebrow {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.66rem;
-      letter-spacing: 0.38em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.8rem;
-      opacity: 0;
-    }
-    .hero-title {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(4.2rem, 11vw, 8.8rem);
-      line-height: 0.88;
-      letter-spacing: -0.04em;
-      overflow: hidden;
-    }
-    .hero-title .line {
-      display: block;
-      overflow: hidden;
-    }
-    .hero-title .line span {
-      display: inline-block;
-      transform: translateY(120%);
-    }
-    .hero-bottom {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 3rem;
-      position: relative;
-      z-index: 2;
-      border-top: 1px solid var(--line);
-      padding-top: 2rem;
-    }
-    .hero-sub {
-      font-size: clamp(1.15rem, 2vw, 1.4rem);
-      font-style: italic;
-      color: var(--muted);
-      max-width: 420px;
-      line-height: 1.55;
-      opacity: 0;
-    }
-    .hero-meta {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: right;
-      opacity: 0;
-      line-height: 1.8;
-    }
-    .hero-meta span {
-      color: var(--accent-soft);
-    }
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-size:.78rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;padding:1rem 1.9rem;
+  border:1px solid var(--line);color:var(--ivory);
+  background:transparent;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:color .4s,border-color .4s;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:var(--brass);transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  z-index:-1;
+}
+.btn:hover{color:var(--bg);border-color:var(--brass)}
+.btn:hover::before{transform:scaleX(1)}
+.btn-solid{
+  background:var(--brass);color:var(--bg);border-color:var(--brass);
+}
+.btn-solid::before{background:var(--brass-soft)}
+.btn-solid:hover{color:var(--bg)}
 
-    /* CREDS */
-    .creds {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: rgba(18,26,43,0.5);
-    }
-    .cred {
-      padding: 2.8rem 2rem;
-      text-align: center;
-      border-right: 1px solid var(--line);
-      transition: background 0.4s;
-    }
-    .cred:last-child { border-right: none; }
-    .cred:hover { background: var(--accent-dim); }
-    .cred-num {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 4vw, 3rem);
-      color: var(--accent);
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 0.6rem;
-    }
-    .cred-label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+/* Sections common */
+.section{position:relative;padding:7.5rem 3.5rem}
+.section-label{
+  font-size:.7rem;font-weight:500;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:1.2rem;
+}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,5vw,3.8rem);
+  font-weight:500;line-height:1.12;
+  letter-spacing:-.02em;
+  margin-bottom:1.5rem;
+}
 
-    /* APPROACH */
-    .approach {
-      padding: 9rem 4rem;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      align-items: start;
-    }
-    .approach-label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent);
-      position: sticky;
-      top: 8rem;
-    }
-    .approach-body {
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-      line-height: 1.5;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-    .approach-body p {
-      margin-bottom: 1.8rem;
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    .approach-body .accent {
-      color: var(--accent-soft);
-      font-style: italic;
-    }
+/* ========== HERO ========== */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1.15fr .85fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:8rem 3.5rem 4rem;
+  position:relative;z-index:2;
+}
+.hero-status{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ivory-dim);margin-bottom:2.5rem;
+  opacity:0;
+}
+.hero-status i{
+  width:7px;height:7px;border-radius:50%;
+  background:#6dbf8a;
+  box-shadow:0 0 10px rgba(109,191,138,.6);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-eyebrow{
+  font-size:.72rem;font-weight:500;
+  letter-spacing:.32em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:1.6rem;
+  opacity:0;
+}
+.hero-name{
+  font-family:var(--serif);
+  font-size:clamp(3.8rem,9vw,7.2rem);
+  font-weight:500;line-height:.92;
+  letter-spacing:-.03em;
+  margin-bottom:1.8rem;
+}
+.hero-name .line{display:block;overflow:hidden}
+.hero-name .line span{
+  display:inline-block;transform:translateY(110%);
+}
+.hero-desc{
+  font-size:1.15rem;font-weight:300;
+  color:var(--ivory-dim);max-width:420px;
+  line-height:1.65;margin-bottom:2.4rem;
+  opacity:0;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;opacity:0}
+.hero-right{
+  position:relative;
+  background:var(--bg-elev);
+  border-left:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-visual{
+  width:100%;height:100%;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-orb{
+  position:absolute;border-radius:50%;
+  filter:blur(80px);opacity:.35;
+  animation:float 18s ease-in-out infinite;
+}
+.hero-orb-1{
+  width:280px;height:280px;
+  background:var(--brass);
+  top:15%;right:10%;
+}
+.hero-orb-2{
+  width:200px;height:200px;
+  background:var(--burgundy);
+  bottom:20%;left:15%;
+  animation-delay:-6s;
+}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(20px,-30px) scale(1.08)}
+}
+.hero-mono{
+  font-family:var(--serif);
+  font-size:clamp(6rem,14vw,11rem);
+  font-weight:600;letter-spacing:-.04em;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(196,165,116,.25);
+  position:relative;z-index:1;
+  user-select:none;
+}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:3.5rem;
+  display:flex;align-items:center;gap:1rem;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);opacity:0;
+}
+.hero-scroll .bar{
+  width:40px;height:1px;background:var(--line);
+  position:relative;overflow:hidden;
+}
+.hero-scroll .bar span{
+  position:absolute;left:0;top:0;height:100%;width:40%;
+  background:var(--brass);
+  animation:scrollBar 1.8s ease-in-out infinite;
+}
+@keyframes scrollBar{0%{left:-40%}100%{left:100%}}
 
-    /* EXPERIENCE */
-    .exp-section {
-      position: relative;
-      padding: 6rem 0 4rem;
-    }
-    .exp-intro {
-      padding: 0 4rem 3.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      max-width: 1400px;
-    }
-    .exp-intro .label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.7rem;
-    }
-    .exp-intro h2 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
-    .exp-intro .hint {
-      font-size: 0.95rem;
-      font-style: italic;
-      color: var(--muted);
-    }
+/* ========== ABOUT ========== */
+.about{
+  display:grid;grid-template-columns:1fr 1.3fr;
+  gap:5rem;align-items:start;
+  max-width:1200px;margin:0 auto;
+}
+.about-sticky{position:sticky;top:8rem}
+.about-body p{
+  font-family:var(--serif);
+  font-size:clamp(1.25rem,2.2vw,1.55rem);
+  font-weight:400;line-height:1.65;
+  color:var(--ivory-dim);
+  margin-bottom:1.6rem;
+}
+.about-body p em{color:var(--brass-soft);font-style:italic}
+.about-meta{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.5rem;margin-top:3rem;
+}
+.about-meta-item{
+  padding:1.4rem 0;
+  border-top:1px solid var(--line);
+}
+.about-meta-item .k{
+  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:.4rem;
+}
+.about-meta-item .v{
+  font-family:var(--serif);font-size:1.2rem;
+  color:var(--ivory);
+}
 
-    .exp-track-wrap {
-      overflow: hidden;
-      padding: 1rem 0 3rem;
-    }
-    .exp-track {
-      display: flex;
-      gap: 1.5rem;
-      width: max-content;
-      padding: 0 4rem;
-    }
-    .exp-card {
-      width: 380px;
-      min-height: 480px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      padding: 2.4rem;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      flex-shrink: 0;
-      transition: border-color 0.45s, transform 0.45s, box-shadow 0.45s;
-    }
-    .exp-card:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-8px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.35);
-    }
-    .exp-card .num {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      color: var(--accent);
-      margin-bottom: 2rem;
-    }
-    .exp-card .org {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.35rem;
-      line-height: 1.25;
-    }
-    .exp-card .role {
-      font-size: 1rem;
-      font-style: italic;
-      color: var(--accent-soft);
-      margin-bottom: 0.4rem;
-    }
-    .exp-card .date {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1.8rem;
-    }
-    .exp-card ul {
-      list-style: none;
-      margin-top: auto;
-    }
-    .exp-card li {
-      font-size: 0.98rem;
-      line-height: 1.55;
-      color: #a8b4c4;
-      margin-bottom: 0.65rem;
-      padding-left: 1rem;
-      position: relative;
-    }
-    .exp-card li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.65em;
-      width: 6px;
-      height: 1px;
-      background: var(--accent);
-    }
+/* ========== INTERESTS ========== */
+.interests-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.2rem;
+  max-width:1100px;margin:3rem auto 0;
+}
+.interest-card{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  padding:2.2rem 1.8rem;
+  min-height:240px;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  transition:border-color .4s,transform .4s,box-shadow .4s;
+  transform-style:preserve-3d;
+  cursor:default;
+}
+.interest-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:3px;height:0;background:var(--brass);
+  transition:height .45s cubic-bezier(.22,1,.36,1);
+}
+.interest-card:hover{
+  border-color:var(--line-strong);
+  box-shadow:0 24px 50px rgba(0,0,0,.35);
+}
+.interest-card:hover::before{height:100%}
+.interest-num{
+  font-family:var(--serif);font-size:2rem;
+  color:rgba(196,165,116,.2);margin-bottom:1.2rem;
+  line-height:1;
+}
+.interest-title{
+  font-family:var(--serif);font-size:1.4rem;
+  font-weight:500;margin-bottom:.8rem;
+  letter-spacing:-.01em;
+}
+.interest-desc{
+  font-size:.9rem;color:var(--muted);
+  line-height:1.55;margin-top:auto;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s,transform .4s;
+}
+.interest-card:hover .interest-desc{
+  opacity:1;transform:translateY(0);
+}
 
-    /* QUOTE */
-    .quote-band {
-      padding: 8rem 4rem;
-      text-align: center;
-      background: linear-gradient(180deg, transparent, rgba(196,120,74,0.04), transparent);
-      position: relative;
-    }
-    .quote-band blockquote {
-      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-      font-style: italic;
-      font-weight: 500;
-      max-width: 780px;
-      margin: 0 auto;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-    }
-    .quote-band .attr {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-top: 2rem;
-    }
+/* ========== EXPERIENCE TIMELINE ========== */
+.timeline{
+  max-width:900px;margin:3.5rem auto 0;
+  position:relative;padding-left:2.5rem;
+}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:var(--line);
+}
+.timeline-line{
+  position:absolute;left:0;top:0;width:1px;
+  background:linear-gradient(to bottom,var(--brass),var(--burgundy-soft));
+  transform-origin:top;transform:scaleY(0);
+}
+.exp-item{
+  position:relative;padding-bottom:3.2rem;
+  opacity:0;transform:translateY(30px);
+}
+.exp-item:last-child{padding-bottom:0}
+.exp-item::before{
+  content:'';position:absolute;
+  left:-2.5rem;top:.45rem;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--brass);
+  transform:translateX(-4px);
+  transition:background .3s,box-shadow .3s;
+}
+.exp-item.active::before,
+.exp-item:hover::before{
+  background:var(--brass);
+  box-shadow:0 0 12px rgba(196,165,116,.5);
+}
+.exp-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;
+  gap:.6rem 1.2rem;margin-bottom:.5rem;
+  cursor:pointer;
+}
+.exp-org{
+  font-family:var(--serif);font-size:1.45rem;
+  font-weight:500;letter-spacing:-.01em;
+}
+.exp-role{
+  font-size:.9rem;color:var(--brass-soft);
+  font-style:italic;
+}
+.exp-date{
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-left:auto;
+}
+.exp-summary{
+  font-size:.95rem;color:var(--ivory-dim);
+  line-height:1.6;max-width:620px;
+}
+.exp-details{
+  max-height:0;overflow:hidden;
+  transition:max-height .5s cubic-bezier(.22,1,.36,1);
+}
+.exp-item.open .exp-details{max-height:400px}
+.exp-details ul{
+  list-style:none;padding-top:1rem;
+}
+.exp-details li{
+  font-size:.92rem;color:var(--muted);
+  padding:.35rem 0 .35rem 1.1rem;
+  position:relative;line-height:1.5;
+}
+.exp-details li::before{
+  content:'';position:absolute;left:0;top:.85em;
+  width:6px;height:1px;background:var(--brass);
+}
+.exp-tags{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+  margin-top:1rem;
+}
+.exp-tag{
+  font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.3rem .7rem;border:1px solid var(--line);
+  color:var(--brass-soft);
+}
 
-    /* MOOTS */
-    .moots {
-      padding: 7rem 4rem 9rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .moots-head {
-      margin-bottom: 4rem;
-    }
-    .moots-head .label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.9rem;
-    }
-    .moots-head h2 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: clamp(2.1rem, 4vw, 3.3rem);
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-    }
-    .moot-item {
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      gap: 2rem;
-      padding: 2rem 0;
-      border-top: 1px solid var(--line);
-      align-items: start;
-      transition: background 0.35s, padding 0.35s;
-    }
-    .moot-item:last-child { border-bottom: 1px solid var(--line); }
-    .moot-item:hover {
-      background: var(--accent-dim);
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-    .moot-rank {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.8rem;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-    .moot-body h3 {
-      font-size: 1.25rem;
-      font-weight: 500;
-      margin-bottom: 0.35rem;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-    }
-    .moot-body p {
-      font-size: 0.98rem;
-      color: var(--muted);
-      font-style: italic;
-    }
+/* ========== PUBLICATIONS ========== */
+.pubs-grid{
+  display:grid;grid-template-columns:1.2fr 1fr;
+  gap:1.5rem;max-width:1100px;margin:3rem auto 0;
+}
+.pub-card{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  padding:2.5rem 2.2rem;
+  display:flex;flex-direction:column;
+  transition:border-color .4s,transform .4s;
+  position:relative;overflow:hidden;
+}
+.pub-card:first-child{grid-row:span 2;min-height:380px}
+.pub-card:hover{
+  border-color:var(--line-strong);
+  transform:translateY(-4px);
+}
+.pub-area{
+  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:1.2rem;
+}
+.pub-title{
+  font-family:var(--serif);
+  font-size:clamp(1.4rem,2.5vw,1.9rem);
+  font-weight:500;line-height:1.25;
+  letter-spacing:-.015em;margin-bottom:1rem;
+}
+.pub-abstract{
+  font-size:.95rem;color:var(--muted);
+  line-height:1.6;margin-bottom:1.5rem;
+  flex:1;
+}
+.pub-meta{
+  font-size:.75rem;color:var(--ivory-dim);
+  letter-spacing:.06em;
+}
 
-    /* SPLIT */
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 1px solid var(--line);
-      background: var(--surface);
-    }
-    .split-block {
-      padding: 5.5rem 4rem;
-      border-right: 1px solid var(--line);
-    }
-    .split-block:last-child { border-right: none; }
-    .split-block .label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.8rem;
-    }
-    .split-block h2 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 1.7rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 2.2rem;
-      line-height: 1.25;
-    }
-    .split-item {
-      margin-bottom: 1.8rem;
-      padding-bottom: 1.8rem;
-      border-bottom: 1px solid rgba(196,120,74,0.12);
-    }
-    .split-item:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-    .split-item strong {
-      display: block;
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      color: var(--ink);
-    }
-    .split-item span {
-      font-size: 0.98rem;
-      color: var(--muted);
-      font-style: italic;
-      line-height: 1.45;
-    }
+/* ========== MOOTS ========== */
+.moots-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1.2rem;max-width:1000px;margin:3rem auto 0;
+}
+.moot-card{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  padding:2rem 1.8rem;
+  display:grid;grid-template-columns:auto 1fr;
+  gap:1.4rem;align-items:start;
+  transition:border-color .4s,transform .4s;
+}
+.moot-card:hover{
+  border-color:var(--line-strong);
+  transform:translateY(-3px);
+}
+.moot-rank{
+  font-family:var(--serif);
+  font-size:2.2rem;font-weight:600;
+  color:var(--brass);line-height:1;
+  min-width:3.2rem;
+}
+.moot-title{
+  font-family:var(--serif);font-size:1.2rem;
+  font-weight:500;line-height:1.3;
+  margin-bottom:.4rem;
+}
+.moot-org{
+  font-size:.85rem;color:var(--muted);
+  font-style:italic;
+}
 
-    /* CONTACT */
-    .contact {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8rem 2rem;
-      position: relative;
-    }
-    .contact .label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.8rem;
-    }
-    .contact h2 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(3rem, 8vw, 5.8rem);
-      letter-spacing: -0.035em;
-      line-height: 0.95;
-      margin-bottom: 1.5rem;
-    }
-    .contact p {
-      font-size: 1.25rem;
-      color: var(--muted);
-      max-width: 400px;
-      margin-bottom: 3rem;
-      font-style: italic;
-      line-height: 1.55;
-    }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-    }
-    .contact-links a {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 1rem 2.2rem;
-      border: 1px solid var(--line);
-      transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
-      position: relative;
-      overflow: hidden;
-    }
-    .contact-links a::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
-      z-index: -1;
-    }
-    .contact-links a:hover {
-      color: var(--bg);
-      border-color: var(--accent);
-    }
-    .contact-links a:hover::before {
-      transform: scaleX(1);
-    }
+/* ========== EDUCATION ========== */
+.edu-list{
+  max-width:800px;margin:3rem auto 0;
+}
+.edu-item{
+  display:grid;grid-template-columns:140px 1fr;
+  gap:2rem;padding:2rem 0;
+  border-top:1px solid var(--line);
+}
+.edu-item:last-child{border-bottom:1px solid var(--line)}
+.edu-year{
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--brass);padding-top:.3rem;
+}
+.edu-degree{
+  font-family:var(--serif);font-size:1.35rem;
+  font-weight:500;margin-bottom:.3rem;
+}
+.edu-school{
+  font-size:.95rem;color:var(--muted);
+}
 
-    footer {
-      text-align: center;
-      padding: 2.5rem;
-      font-family: 'Syne', sans-serif;
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border-top: 1px solid rgba(196,120,74,0.12);
-    }
+/* ========== TRAINING / LEADERSHIP ========== */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.split-block{
+  padding:5rem 3.5rem;
+  border-right:1px solid var(--line);
+}
+.split-block:last-child{border-right:none}
+.split-block .section-label{margin-bottom:1rem}
+.split-block h3{
+  font-family:var(--serif);font-size:1.7rem;
+  font-weight:500;margin-bottom:2rem;
+  letter-spacing:-.015em;
+}
+.split-item{
+  padding:1.2rem 0;
+  border-bottom:1px solid rgba(196,165,116,.1);
+}
+.split-item:last-child{border-bottom:none}
+.split-item strong{
+  display:block;font-size:1.05rem;font-weight:500;
+  margin-bottom:.25rem;color:var(--ivory);
+}
+.split-item span{
+  font-size:.9rem;color:var(--muted);font-style:italic;
+}
 
-    @media (max-width: 960px) {
-      nav { padding: 1.4rem 1.6rem; }
-      .nav-links { display: none; }
-      .hero { padding: 0 1.6rem 2.5rem; }
-      .hero-bottom { grid-template-columns: 1fr; gap: 1.5rem; }
-      .hero-meta { text-align: left; }
-      .creds { grid-template-columns: 1fr 1fr; }
-      .cred { border-bottom: 1px solid var(--line); }
-      .cred:nth-child(2n) { border-right: none; }
-      .approach {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding: 5rem 1.6rem;
-      }
-      .approach-label { position: static; }
-      .exp-intro {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        padding: 0 1.6rem 2.5rem;
-      }
-      .exp-track { padding: 0 1.6rem; }
-      .exp-card { width: 300px; min-height: 420px; }
-      .quote-band { padding: 5rem 1.6rem; }
-      .moots { padding: 5rem 1.6rem 6rem; }
-      .moot-item { grid-template-columns: 70px 1fr; gap: 1rem; }
-      .split { grid-template-columns: 1fr; }
-      .split-block {
-        padding: 4rem 1.6rem;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-      .split-block:last-child { border-bottom: none; }
-    }
-  </style>
+/* ========== CONTACT ========== */
+.contact{
+  min-height:85vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:7rem 2rem;
+  position:relative;
+}
+.contact::before{
+  content:'';position:absolute;top:0;left:50%;
+  transform:translateX(-50%);
+  width:1px;height:60px;
+  background:linear-gradient(to bottom,transparent,var(--line-strong));
+}
+.contact .section-title{
+  font-size:clamp(2.8rem,7vw,5rem);
+  margin-bottom:1.2rem;
+}
+.contact-lead{
+  font-size:1.15rem;color:var(--muted);
+  max-width:420px;margin:0 auto 2.8rem;
+  font-family:var(--serif);font-style:italic;
+}
+.contact-links{
+  display:flex;flex-wrap:wrap;gap:1rem;
+  justify-content:center;margin-bottom:3rem;
+}
+.contact-links a{
+  font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ivory);text-decoration:none;
+  padding:.95rem 1.8rem;border:1px solid var(--line);
+  transition:all .4s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.contact-links a::before{
+  content:'';position:absolute;inset:0;
+  background:var(--brass);transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  z-index:-1;
+}
+.contact-links a:hover{color:var(--bg);border-color:var(--brass)}
+.contact-links a:hover::before{transform:scaleX(1)}
+
+footer{
+  text-align:center;padding:2.2rem;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+  border-top:1px solid rgba(196,165,116,.1);
+}
+
+/* Back to top */
+.back-top{
+  position:fixed;bottom:2rem;right:2rem;z-index:50;
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(7,9,15,.8);
+  color:var(--brass);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .3s,border-color .3s,transform .3s;
+  backdrop-filter:blur(8px);
+}
+.back-top.visible{opacity:1;pointer-events:auto}
+.back-top:hover{border-color:var(--brass);transform:translateY(-3px)}
+.back-top svg{width:18px;height:18px}
+
+/* Responsive */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:7rem 2rem 3.5rem}
+  .about{grid-template-columns:1fr;gap:2.5rem}
+  .about-sticky{position:static}
+  .interests-grid{grid-template-columns:1fr 1fr}
+  .pubs-grid{grid-template-columns:1fr}
+  .pub-card:first-child{grid-row:auto;min-height:auto}
+  .moots-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .split-block{border-right:none;border-bottom:1px solid var(--line);padding:3.5rem 2rem}
+  .split-block:last-child{border-bottom:none}
+  .section{padding:5rem 1.8rem}
+  .nav{padding:1.2rem 1.5rem}
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .edu-item{grid-template-columns:1fr;gap:.5rem}
+}
+@media (max-width:600px){
+  .interests-grid{grid-template-columns:1fr}
+  .hero-name{font-size:3.2rem}
+  .exp-date{margin-left:0;width:100%}
+  .hero-cta{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+}
+</style>
 </head>
-<body>
-  <div class="progress" id="progress"></div>
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+<body class="loading">
 
-  <nav>
-    <div class="nav-logo">Jatin Narula</div>
-    <ul class="nav-links">
-      <li><a href="#approach">Approach</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#moots">Moots</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<div class="loader" id="loader">
+  <div class="loader-mark">JN</div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+</div>
 
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-main">
-      <div class="hero-eyebrow">Arbitration · Dispute Resolution · Mediation</div>
-      <h1 class="hero-title">
-        <span class="line"><span>Jatin</span></span>
-        <span class="line"><span>Narula</span></span>
-      </h1>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Jatin <span>Narula</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#interests">Focus</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Writing</a></li>
+    <li><a href="#moots">Moots</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#interests">Focus</a>
+  <a href="#experience">Experience</a>
+  <a href="#publications">Writing</a>
+  <a href="#moots">Moots</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-status"><i></i> Open to arbitration internships</div>
+    <div class="hero-eyebrow">Law · Research · Advocacy</div>
+    <h1 class="hero-name">
+      <span class="line"><span>Jatin</span></span>
+      <span class="line"><span>Narula</span></span>
+    </h1>
+    <p class="hero-desc">Fourth-year law student at NFSU Gandhinagar, building a practice focused on commercial arbitration, dispute resolution and insolvency.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-solid">Explore My Work</a>
+      <a href="mailto:jatinnarula0606@gmail.com?subject=CV%20Request%20—%20Jatin%20Narula" class="btn">Request CV</a>
     </div>
-    <div class="hero-bottom">
-      <p class="hero-sub">Building a practice at the intersection of commercial arbitration, interim relief, and strategic dispute resolution.</p>
-      <div class="hero-meta">
-        Semester VII<br>
-        <span>NFSU Gandhinagar</span>
+    <div class="hero-scroll">
+      <div class="bar"><span></span></div>
+      Scroll
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-mono">JN</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about">
+    <div class="about-sticky">
+      <div class="section-label">About</div>
+      <h2 class="section-title">A structured approach to complex disputes.</h2>
+    </div>
+    <div class="about-body">
+      <p>I am a Semester VII student of B.Sc. LL.B. (Hons.) at the School of Law, Forensic Justice & Policy Studies, National Forensic Sciences University, Gandhinagar.</p>
+      <p>My work centres on <em>commercial arbitration</em>, interim relief, Section 34 challenges, and the quieter discipline of mediation. I am drawn to the precision required when strategy meets procedure — whether drafting an award, constructing a challenge, or preparing a brief that anticipates the tribunal’s questions.</p>
+      <p>Through chambers and firm internships in New Delhi, I have assisted with domestic ad-hoc arbitration, research before the Delhi High Court and Supreme Court, and proceedings at the Delhi International Arbitration Centre.</p>
+      <div class="about-meta">
+        <div class="about-meta-item">
+          <div class="k">Institution</div>
+          <div class="v">NFSU Gandhinagar</div>
+        </div>
+        <div class="about-meta-item">
+          <div class="k">Programme</div>
+          <div class="v">B.Sc. LL.B. (Hons.)</div>
+        </div>
+        <div class="about-meta-item">
+          <div class="k">Focus</div>
+          <div class="v">Arbitration & ADR</div>
+        </div>
+        <div class="about-meta-item">
+          <div class="k">Training</div>
+          <div class="v">40-Hr SC Mediation</div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="creds">
-    <div class="cred">
-      <div class="cred-num">08</div>
-      <div class="cred-label">Internships</div>
+<!-- INTERESTS -->
+<section class="section" id="interests">
+  <div class="section-label" style="text-align:center">Areas of Focus</div>
+  <h2 class="section-title" style="text-align:center;max-width:600px;margin-left:auto;margin-right:auto">Where the work lives</h2>
+  <div class="interests-grid">
+    <div class="interest-card" data-tilt>
+      <div class="interest-num">01</div>
+      <div class="interest-title">Arbitration & Dispute Resolution</div>
+      <div class="interest-desc">Domestic ad-hoc proceedings, interim measures under Section 9, appointment under Section 11, and challenges under Section 34 of the A&C Act.</div>
     </div>
-    <div class="cred">
-      <div class="cred-num">05</div>
-      <div class="cred-label">Moot Stages</div>
+    <div class="interest-card" data-tilt>
+      <div class="interest-num">02</div>
+      <div class="interest-title">Commercial Litigation</div>
+      <div class="interest-desc">Commercial Courts Act matters, contractual disputes, and civil procedure strategy across injunctions, recovery and enforcement.</div>
     </div>
-    <div class="cred">
-      <div class="cred-num">40</div>
-      <div class="cred-label">Hrs Mediation</div>
+    <div class="interest-card" data-tilt>
+      <div class="interest-num">03</div>
+      <div class="interest-title">Insolvency & Bankruptcy</div>
+      <div class="interest-desc">IBC-related research, overlap with consumer protection, and the intersection of insolvency with commercial dispute resolution.</div>
     </div>
-    <div class="cred">
-      <div class="cred-num">02</div>
-      <div class="cred-label">Published Papers</div>
+    <div class="interest-card" data-tilt>
+      <div class="interest-num">04</div>
+      <div class="interest-title">Corporate & Commercial Law</div>
+      <div class="interest-desc">Company law questions, oppression and mismanagement, and the commercial context in which disputes arise and settle.</div>
     </div>
-  </section>
+    <div class="interest-card" data-tilt>
+      <div class="interest-num">05</div>
+      <div class="interest-title">Legal Research & Writing</div>
+      <div class="interest-desc">Case analysis, memorial drafting, published papers, and the discipline of turning complex facts into clear written argument.</div>
+    </div>
+    <div class="interest-card" data-tilt>
+      <div class="interest-num">06</div>
+      <div class="interest-title">Mediation</div>
+      <div class="interest-desc">40-hour hybrid training under the Mediation and Conciliation Project Committee, Supreme Court of India.</div>
+    </div>
+  </div>
+</section>
 
-  <section class="approach" id="approach">
-    <div class="approach-label">Approach</div>
-    <div class="approach-body">
-      <p>I treat every dispute as a structured process — from interim measures under Section 9 to the final award, from Section 34 challenges to the quiet discipline of mediation.</p>
-      <p>The work lives in the details: the drafting of orders and awards, the construction of a challenge, the preparation of a brief that anticipates the tribunal’s questions.</p>
-      <p class="accent">The tribunal is where strategy meets precision.</p>
-    </div>
-  </section>
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-label" style="text-align:center">Experience</div>
+  <h2 class="section-title" style="text-align:center">Chambers, firms & centres</h2>
+  <div class="timeline">
+    <div class="timeline-line" id="timelineLine"></div>
 
-  <section class="exp-section" id="experience">
-    <div class="exp-intro">
+    <div class="exp-item">
+      <div class="exp-head">
+        <div class="exp-org">Phoenix Legal</div>
+        <div class="exp-role">Upcoming Internship</div>
+        <div class="exp-date">Upcoming</div>
+      </div>
+      <div class="exp-summary">Forthcoming internship focused on commercial arbitration and dispute resolution practice in New Delhi.</div>
+      <div class="exp-details">
+        <div class="exp-tags"><span class="exp-tag">Arbitration</span><span class="exp-tag">Dispute Resolution</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div class="exp-org">Goyel & Goyal</div>
+        <div class="exp-role">Arbitration & Litigation Intern</div>
+        <div class="exp-date">July 2026</div>
+      </div>
+      <div class="exp-summary">Assisted the arbitrator in drafting orders and awards in domestic ad-hoc arbitration; drafted Section 34 materials arising from an airport retail concession termination.</div>
+      <div class="exp-details">
+        <ul>
+          <li>Assisted the arbitrator in drafting orders and awards in domestic ad-hoc arbitration proceedings.</li>
+          <li>Drafted Section 34 petition and reply in an arbitration challenge arising from an airport retail concession termination.</li>
+          <li>Prepared bail briefs under BNSS in economic offences and cyber fraud matters.</li>
+          <li>Assisted in drafting interlocutory applications, evidence by way of affidavit, and legal notices.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">Arbitration</span><span class="exp-tag">Section 34</span><span class="exp-tag">Criminal</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div class="exp-org">Khurana & Khurana</div>
+        <div class="exp-role">IP · Arbitration · Commercial</div>
+        <div class="exp-date">January 2026</div>
+      </div>
+      <div class="exp-summary">Drafted a parawise reply to a Section 34 petition challenging an arbitral award in a software services dispute; researched grounds under Sections 34 and 28(3).</div>
+      <div class="exp-details">
+        <ul>
+          <li>Parawise reply to a Section 34 petition challenging an arbitral award in a software services dispute.</li>
+          <li>Researched grounds for setting aside awards under Sections 34 and 28(3), A&C Act.</li>
+          <li>Trademark opposition and rectification research under the Trade Marks Act.</li>
+          <li>Commercial litigation and RERA–CPA jurisdictional overlap research.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">Section 34</span><span class="exp-tag">IP</span><span class="exp-tag">Commercial</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div class="exp-org">Mrs. Malvika Trivedi</div>
+        <div class="exp-role">Senior Advocate, Supreme Court of India</div>
+        <div class="exp-date">December 2025</div>
+      </div>
+      <div class="exp-summary">Researched arbitration matters before the Delhi High Court — interim measures and appointment of arbitrator under Sections 9 and 11 — and briefed findings to the Senior Advocate.</div>
+      <div class="exp-details">
+        <ul>
+          <li>Arbitration research before the Delhi High Court under Sections 9 and 11, A&C Act.</li>
+          <li>Jurisdictional dispute research under the MSME Act.</li>
+          <li>Trademark infringement and corporate oppression matters before NCLAT.</li>
+          <li>Chronologies for Supreme Court matters on land acquisition, IBC–CPA overlap, and SLPs for bail.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">Section 9 & 11</span><span class="exp-tag">Supreme Court</span><span class="exp-tag">NCLAT</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div class="exp-org">Associated Law Offices</div>
+        <div class="exp-role">Litigation & Arbitration Intern</div>
+        <div class="exp-date">June 2025</div>
+      </div>
+      <div class="exp-summary">Attended and assisted arbitration proceedings at the Delhi International Arbitration Centre (DIAC); drafted probate and consumer forum materials.</div>
+      <div class="exp-details">
+        <ul>
+          <li>Assisted arbitration proceedings at DIAC.</li>
+          <li>Drafted probate petition under the Indian Succession Act and revision before NCDRC.</li>
+          <li>Pleadings in a commercial eviction matter under the DRC Act.</li>
+          <li>Case analysis on a Section 34 challenge and civil appeals on mandatory injunctions.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">DIAC</span><span class="exp-tag">Consumer</span><span class="exp-tag">Civil</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div class="exp-org">Earlier Chambers</div>
+        <div class="exp-role">Zenith · Adv. Amit Kumar · D.P. Gupta & Co.</div>
+        <div class="exp-date">2024</div>
+      </div>
+      <div class="exp-summary">Arbitration cross-examination support, trademark filing work, and criminal matters at the Delhi High Court under BNS/CrPC.</div>
+      <div class="exp-details">
+        <ul>
+          <li>Attended arbitration cross-examination; assisted in drafting replies, evidence and written submissions.</li>
+          <li>Responses to Trademark Examination Reports and filing of applications.</li>
+          <li>Criminal law matters at the Delhi High Court under BNS/CrPC.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">Arbitration</span><span class="exp-tag">Trademarks</span><span class="exp-tag">Criminal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="section" id="publications">
+  <div class="section-label" style="text-align:center">Research & Writing</div>
+  <h2 class="section-title" style="text-align:center">Selected publications</h2>
+  <div class="pubs-grid">
+    <article class="pub-card">
+      <div class="pub-area">Contempt · Constitutional</div>
+      <h3 class="pub-title">Contempt of Court and Its Usability with the Latest Case Laws</h3>
+      <p class="pub-abstract">An examination of the contemporary application of contempt jurisdiction, tracing recent judicial developments and the balance between authority of the court and freedom of expression.</p>
+      <div class="pub-meta">Journal of Legal Research & Juridical Sciences · ISSN (O): 2583-0066 · 2023</div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-area">Competition Law</div>
+      <h3 class="pub-title">Competition Law and CCI: An Overview</h3>
+      <p class="pub-abstract">A structured overview of the Competition Act framework and the role of the Competition Commission of India in regulating anti-competitive conduct.</p>
+      <div class="pub-meta">Jus Corpus Law Journal · 2023</div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-area">Forensic Justice</div>
+      <h3 class="pub-title">Research Paper Presentation</h3>
+      <p class="pub-abstract">Presented at the 2nd International Conference on Forensic Justice organised by National Forensic Sciences University and the Indian Council of Social Science Research.</p>
+      <div class="pub-meta">NFSU & ICSSR · 2023</div>
+    </article>
+  </div>
+</section>
+
+<!-- MOOTS -->
+<section class="section" id="moots">
+  <div class="section-label" style="text-align:center">Moot Courts & Recognition</div>
+  <h2 class="section-title" style="text-align:center">Podium finishes & stages</h2>
+  <div class="moots-grid">
+    <div class="moot-card">
+      <div class="moot-rank">5ᵗʰ</div>
       <div>
-        <div class="label">Selected Experience</div>
-        <h2>Chambers, firms<br>& centres</h2>
-      </div>
-      <div class="hint">Scroll or drag →</div>
-    </div>
-    <div class="exp-track-wrap">
-      <div class="exp-track" id="expTrack">
-        <article class="exp-card">
-          <div class="num">01 — Upcoming</div>
-          <div class="org">Phoenix Legal</div>
-          <div class="role">New Delhi</div>
-          <div class="date">Forthcoming</div>
-          <ul>
-            <li>Upcoming internship focused on commercial arbitration and dispute resolution practice.</li>
-          </ul>
-        </article>
-        <article class="exp-card">
-          <div class="num">02 — July 2026</div>
-          <div class="org">Goyel & Goyal</div>
-          <div class="role">Arbitration & Litigation</div>
-          <div class="date">New Delhi</div>
-          <ul>
-            <li>Assisted the arbitrator in drafting orders and awards in domestic ad-hoc arbitration.</li>
-            <li>Drafted Section 34 petition and reply in an airport retail concession termination challenge.</li>
-            <li>Prepared bail briefs under BNSS in economic offences and cyber fraud matters.</li>
-          </ul>
-        </article>
-        <article class="exp-card">
-          <div class="num">03 — January 2026</div>
-          <div class="org">Khurana & Khurana</div>
-          <div class="role">IP · Arbitration · Commercial</div>
-          <div class="date">New Delhi</div>
-          <ul>
-            <li>Parawise reply to a Section 34 petition challenging an arbitral award in a software services dispute.</li>
-            <li>Researched grounds under Sections 34 and 28(3) of the A&C Act.</li>
-            <li>Trademark opposition, rectification, and commercial litigation under the Commercial Courts Act.</li>
-          </ul>
-        </article>
-        <article class="exp-card">
-          <div class="num">04 — December 2025</div>
-          <div class="org">Mrs. Malvika Trivedi</div>
-          <div class="role">Senior Advocate, Supreme Court of India</div>
-          <div class="date">New Delhi</div>
-          <ul>
-            <li>Arbitration research before the Delhi High Court — interim measures (S.9) and appointment of arbitrator (S.11).</li>
-            <li>Briefed findings on MSME jurisdictional disputes and corporate oppression before NCLAT.</li>
-            <li>Chronologies for Supreme Court matters on land acquisition, IBC-CPA overlap, and SLPs for bail.</li>
-          </ul>
-        </article>
-        <article class="exp-card">
-          <div class="num">05 — June 2025</div>
-          <div class="org">Associated Law Offices</div>
-          <div class="role">Litigation & Arbitration</div>
-          <div class="date">New Delhi · DIAC</div>
-          <ul>
-            <li>Attended and assisted arbitration proceedings at the Delhi International Arbitration Centre.</li>
-            <li>Drafted probate petition, NCDRC revision, and commercial eviction pleadings.</li>
-            <li>Case analysis on a Section 34 challenge and civil appeals on mandatory injunctions.</li>
-          </ul>
-        </article>
-        <article class="exp-card">
-          <div class="num">06 — 2024</div>
-          <div class="org">Earlier Chambers</div>
-          <div class="role">Zenith · Adv. Amit Kumar · D.P. Gupta & Co.</div>
-          <div class="date">New Delhi</div>
-          <ul>
-            <li>Arbitration cross-examination; replies, evidence and written submissions under the CPA.</li>
-            <li>Trademark examination reports and applications under the Trade Marks Act.</li>
-            <li>Criminal matters at the Delhi High Court under BNS / CrPC.</li>
-          </ul>
-        </article>
+        <div class="moot-title">National Virtual Judgment Writing & Judicial Reasoning Competition</div>
+        <div class="moot-org">Amity University, Bengaluru · 2026 · out of 63 teams</div>
       </div>
     </div>
-  </section>
-
-  <section class="quote-band">
-    <blockquote>
-      “From the drafting of an award to the architecture of a Section 34 challenge — the discipline is the same: clarity under pressure.”
-    </blockquote>
-    <div class="attr">On the practice of arbitration</div>
-  </section>
-
-  <section class="moots" id="moots">
-    <div class="moots-head">
-      <div class="label">Moot Court & Recognition</div>
-      <h2>Podium finishes and<br>international stages</h2>
-    </div>
-    <div class="moot-item">
-      <div class="moot-rank">5ᵗʰ</div>
-      <div class="moot-body">
-        <h3>National Virtual Judgment Writing & Judicial Reasoning Competition</h3>
-        <p>Amity University, Bengaluru · 2026 · out of 63 teams</p>
-      </div>
-    </div>
-    <div class="moot-item">
+    <div class="moot-card">
       <div class="moot-rank">3ʳᵈ</div>
-      <div class="moot-body">
-        <h3>Best Memorial (Respondent) — NLIU-Justice R.K. Tankha International Arbitration Moot</h3>
-        <p>National Law Institute University, Bhopal · 2026</p>
+      <div>
+        <div class="moot-title">Best Memorial (Respondent) — NLIU-Justice R.K. Tankha International Arbitration Moot</div>
+        <div class="moot-org">NLIU Bhopal · 2026</div>
       </div>
     </div>
-    <div class="moot-item">
+    <div class="moot-card">
       <div class="moot-rank">5ᵗʰ</div>
-      <div class="moot-body">
-        <h3>Reframers’ Assembly — Dr. Shankar Dayal Sharma Pro Bono Conclave</h3>
-        <p>University of Lucknow · 2025</p>
+      <div>
+        <div class="moot-title">Reframers’ Assembly — Dr. Shankar Dayal Sharma Pro Bono Conclave</div>
+        <div class="moot-org">University of Lucknow · 2025</div>
       </div>
     </div>
-    <div class="moot-item">
+    <div class="moot-card">
       <div class="moot-rank">—</div>
-      <div class="moot-body">
-        <h3>RMLNLU – S&A Law Offices International Construction Arbitration Moot</h3>
-        <p>Represented NFSU · Dr. Ram Manohar Lohiya National Law University · 2025</p>
+      <div>
+        <div class="moot-title">RMLNLU – S&A Law Offices International Construction Arbitration Moot</div>
+        <div class="moot-org">Represented NFSU · 2025</div>
       </div>
     </div>
-    <div class="moot-item">
+    <div class="moot-card">
       <div class="moot-rank">3ʳᵈ</div>
-      <div class="moot-body">
-        <h3>Speaker Ranking — 5th Intra Moot Court Competition</h3>
-        <p>NFSU · 2025 · out of 64 speakers</p>
+      <div>
+        <div class="moot-title">Speaker Ranking — 5th Intra Moot Court Competition</div>
+        <div class="moot-org">NFSU · 2025 · out of 64</div>
       </div>
     </div>
-  </section>
-
-  <section class="split">
-    <div class="split-block">
-      <div class="label">Specialised Training</div>
-      <h2>Formal grounding in dispute resolution</h2>
-      <div class="split-item">
-        <strong>40-Hour Hybrid Mediation Training</strong>
-        <span>Mediation and Conciliation Project Committee, Supreme Court of India</span>
-      </div>
-      <div class="split-item">
-        <strong>Practitioner’s Guide to Arbitration</strong>
-        <span>1-Credit Course by Khaitan & Co., Mumbai — commencing October 2026</span>
+    <div class="moot-card">
+      <div class="moot-rank">★</div>
+      <div>
+        <div class="moot-title">Prof. (Dr.) Bharti Award for Best Podcast</div>
+        <div class="moot-org">4th Prof. V.S. Mallar Memorial Legal Aid Competition · 2025</div>
       </div>
     </div>
-    <div class="split-block">
-      <div class="label">Leadership & Recognition</div>
-      <h2>Roles and awards</h2>
-      <div class="split-item">
-        <strong>Student Advisor</strong>
-        <span>Pro Bono Club & Legal Assistance Cell, NFSU — AY 2026–27</span>
-      </div>
-      <div class="split-item">
-        <strong>Legal Assistance Cell Head</strong>
-        <span>Pro Bono Club, NFSU — AY 2025–26</span>
-      </div>
-      <div class="split-item">
-        <strong>Prof. (Dr.) Bharti Award</strong>
-        <span>Best Podcast — 4th Prof. V.S. Mallar Memorial Legal Aid Competition, 2025</span>
-      </div>
-      <div class="split-item">
-        <strong>Prof. T.V. Subba Rao Best Emerging Team</strong>
-        <span>3rd Prof. V.S. Mallar Memorial Legal Aid Competition, 2024</span>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="section-label" style="text-align:center">Education</div>
+  <h2 class="section-title" style="text-align:center">Academic path</h2>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-year">2023 — 2028</div>
+      <div>
+        <div class="edu-degree">B.Sc. LL.B. (Hons.) [Data Science]</div>
+        <div class="edu-school">School of Law, Forensic Justice & Policy Studies, National Forensic Sciences University, Gandhinagar</div>
       </div>
     </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="label">Contact</div>
-    <h2>Let’s talk.</h2>
-    <p>Open to arbitration internships, research collaborations, and conversations around commercial dispute resolution.</p>
-    <div class="contact-links">
-      <a href="mailto:jatinnarula0606@gmail.com">jatinnarula0606@gmail.com</a>
-      <a href="mailto:jatin.bscllb1232802@nfsu.ac.in">University Email</a>
-      <a href="tel:+918077191029">+91 80771 91029</a>
+    <div class="edu-item">
+      <div class="edu-year">2021 — 2022</div>
+      <div>
+        <div class="edu-degree">Higher Secondary School Certificate</div>
+        <div class="edu-school">St. Francis Inter College, Hathras</div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>Jatin Narula · Arbitration & Dispute Resolution · 2026</footer>
+<!-- TRAINING + LEADERSHIP -->
+<section class="split">
+  <div class="split-block">
+    <div class="section-label">Specialised Training</div>
+    <h3>Formal grounding in ADR</h3>
+    <div class="split-item">
+      <strong>40-Hour Hybrid Mediation Training</strong>
+      <span>Mediation and Conciliation Project Committee, Supreme Court of India</span>
+    </div>
+    <div class="split-item">
+      <strong>Practitioner’s Guide to Arbitration</strong>
+      <span>1-Credit Course by Khaitan & Co., Mumbai (commencing October 2026)</span>
+    </div>
+  </div>
+  <div class="split-block">
+    <div class="section-label">Leadership</div>
+    <h3>Roles & responsibility</h3>
+    <div class="split-item">
+      <strong>Student Advisor</strong>
+      <span>Pro Bono Club & Legal Assistance Cell, NFSU — AY 2026–27</span>
+    </div>
+    <div class="split-item">
+      <strong>Legal Assistance Cell Head</strong>
+      <span>Pro Bono Club, NFSU — AY 2025–26</span>
+    </div>
+    <div class="split-item">
+      <strong>Executive Member</strong>
+      <span>Internship Assistance Cell & Pro Bono Club — AY 2024–25</span>
+    </div>
+    <div class="split-item">
+      <strong>Prof. T.V. Subba Rao Best Emerging Team</strong>
+      <span>3rd Prof. V.S. Mallar Memorial Legal Aid Competition · 2024</span>
+    </div>
+  </div>
+</section>
 
-  <script>
-    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let’s start a conversation.</h2>
+  <p class="contact-lead">Open to arbitration internships, research collaborations, and conversations around commercial dispute resolution.</p>
+  <div class="contact-links">
+    <a href="mailto:jatinnarula0606@gmail.com">jatinnarula0606@gmail.com</a>
+    <a href="mailto:jatin.bscllb1232802@nfsu.ac.in">University Email</a>
+    <a href="tel:+918077191029">+91 80771 91029</a>
+  </div>
+</section>
 
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.transform = `translate(${mx-4}px, ${my-4}px)`;
-    });
-    (function animRing() {
-      rx += (mx - rx) * 0.14;
-      ry += (my - ry) * 0.14;
-      ring.style.transform = `translate(${rx-21}px, ${ry-21}px)`;
-      requestAnimationFrame(animRing);
-    })();
-    document.querySelectorAll('a, .exp-card, .moot-item, .cred, .split-item').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.classList.add('grow'); ring.classList.add('grow'); });
-      el.addEventListener('mouseleave', () => { cursor.classList.remove('grow'); ring.classList.remove('grow'); });
-    });
+<footer>Jatin Narula · Arbitration & Dispute Resolution · 2026</footer>
 
-    gsap.to('#progress', {
-      scaleX: 1, ease: 'none',
-      scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
-    });
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
-    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    tl.to('.hero-eyebrow', { opacity: 1, duration: 1, delay: 0.2 })
-      .to('.hero-title .line span', { y: 0, duration: 1.3, stagger: 0.12 }, '-=0.6')
-      .to('.hero-sub', { opacity: 1, duration: 1 }, '-=0.7')
-      .to('.hero-meta', { opacity: 1, duration: 1 }, '-=0.8');
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    gsap.from('.cred', {
-      y: 40, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out',
-      scrollTrigger: { trigger: '.creds', start: 'top 85%' }
-    });
-
-    gsap.to('.approach-body p', {
-      opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power3.out',
-      scrollTrigger: { trigger: '.approach', start: 'top 70%' }
-    });
-
-    const track = document.getElementById('expTrack');
-    let isDown = false, startX, scrollLeft;
-    const wrap = track.parentElement;
-    wrap.style.overflowX = 'auto';
-    wrap.style.scrollbarWidth = 'none';
-    wrap.addEventListener('mousedown', e => {
-      isDown = true;
-      startX = e.pageX - wrap.offsetLeft;
-      scrollLeft = wrap.scrollLeft;
-    });
-    wrap.addEventListener('mouseleave', () => isDown = false);
-    wrap.addEventListener('mouseup', () => isDown = false);
-    wrap.addEventListener('mousemove', e => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - wrap.offsetLeft;
-      wrap.scrollLeft = scrollLeft - (x - startX);
-    });
-    wrap.addEventListener('wheel', e => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        wrap.scrollLeft += e.deltaY;
+// Loader
+const loader = document.getElementById('loader');
+const loaderBar = document.getElementById('loaderBar');
+gsap.to(loaderBar, {
+  width: '100%', duration: reduced ? 0.2 : 1.1, ease: 'power2.inOut',
+  onComplete: () => {
+    gsap.to(loader, {
+      opacity: 0, duration: reduced ? 0.15 : 0.5, delay: 0.15,
+      onComplete: () => {
+        loader.style.display = 'none';
+        document.body.classList.remove('loading');
+        initHero();
       }
-    }, { passive: false });
-
-    gsap.from('.exp-card', {
-      y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out',
-      scrollTrigger: { trigger: '.exp-track', start: 'top 80%' }
     });
+  }
+});
 
-    gsap.from('.quote-band blockquote, .quote-band .attr', {
-      y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out',
-      scrollTrigger: { trigger: '.quote-band', start: 'top 75%' }
-    });
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+if (window.matchMedia('(pointer:fine)').matches) {
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+  });
+  (function anim() {
+    rx += (mx - rx) * 0.14;
+    ry += (my - ry) * 0.14;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(anim);
+  })();
+  document.querySelectorAll('a, button, .interest-card, .exp-item, .pub-card, .moot-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+  });
+}
 
-    gsap.from('.moot-item', {
-      y: 30, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out',
-      scrollTrigger: { trigger: '.moots', start: 'top 75%' }
-    });
+// Progress
+gsap.to('#progress', {
+  scaleX: 1, ease: 'none',
+  scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
+});
 
-    gsap.from('.split-block', {
-      y: 40, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
-      scrollTrigger: { trigger: '.split', start: 'top 75%' }
-    });
+// Nav
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
 
-    gsap.from('.contact .label, .contact h2, .contact p, .contact-links a', {
-      y: 35, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out',
-      scrollTrigger: { trigger: '.contact', start: 'top 70%' }
-    });
+// Smooth nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const t = document.querySelector(href);
+    if (t) gsap.to(window, { duration: reduced ? 0.3 : 1.15, scrollTo: { y: t, offsetY: 0 }, ease: 'power3.inOut' });
+  });
+});
 
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const t = document.querySelector(a.getAttribute('href'));
-        if (t) gsap.to(window, { duration: 1.2, scrollTo: t, ease: 'power3.inOut' });
-      });
-    });
-  </script>
+// Active section
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+
+// Hero
+function initHero() {
+  if (reduced) {
+    gsap.set(['.hero-status', '.hero-eyebrow', '.hero-desc', '.hero-cta', '.hero-scroll', '.hero-name .line span'], { opacity: 1, y: 0 });
+    return;
+  }
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+  tl.to('.hero-status', { opacity: 1, duration: 0.8, delay: 0.1 })
+    .to('.hero-eyebrow', { opacity: 1, duration: 0.8 }, '-=0.5')
+    .to('.hero-name .line span', { y: 0, duration: 1.2, stagger: 0.12 }, '-=0.5')
+    .to('.hero-desc', { opacity: 1, duration: 0.9 }, '-=0.7')
+    .to('.hero-cta', { opacity: 1, duration: 0.8 }, '-=0.6')
+    .to('.hero-scroll', { opacity: 1, duration: 0.7 }, '-=0.4');
+}
+
+// About
+gsap.from('.about-body p', {
+  y: 40, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+  scrollTrigger: { trigger: '#about', start: 'top 70%' }
+});
+gsap.from('.about-meta-item', {
+  y: 25, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.about-meta', start: 'top 85%' }
+});
+
+// Interests + tilt
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    if (reduced) return;
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    const rx = ((y - r.height / 2) / r.height) * -8;
+    const ry = ((x - r.width / 2) / r.width) * 8;
+    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+gsap.from('.interest-card', {
+  y: 50, opacity: 0, duration: 0.85, stagger: 0.08, ease: 'power3.out',
+  scrollTrigger: { trigger: '.interests-grid', start: 'top 80%' }
+});
+
+// Timeline
+const expItems = document.querySelectorAll('.exp-item');
+gsap.to('#timelineLine', {
+  scaleY: 1, ease: 'none',
+  scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true }
+});
+expItems.forEach((item, i) => {
+  gsap.to(item, {
+    opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: {
+      trigger: item, start: 'top 85%',
+      onEnter: () => item.classList.add('active'),
+      onLeaveBack: () => item.classList.remove('active')
+    }
+  });
+  item.querySelector('.exp-head').addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+// Publications
+gsap.from('.pub-card', {
+  y: 40, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+  scrollTrigger: { trigger: '.pubs-grid', start: 'top 80%' }
+});
+
+// Moots
+gsap.from('.moot-card', {
+  y: 35, opacity: 0, duration: 0.75, stagger: 0.08, ease: 'power3.out',
+  scrollTrigger: { trigger: '.moots-grid', start: 'top 80%' }
+});
+
+// Education
+gsap.from('.edu-item', {
+  y: 30, opacity: 0, duration: 0.75, stagger: 0.12, ease: 'power3.out',
+  scrollTrigger: { trigger: '.edu-list', start: 'top 80%' }
+});
+
+// Split
+gsap.from('.split-block', {
+  y: 40, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+  scrollTrigger: { trigger: '.split', start: 'top 75%' }
+});
+
+// Contact
+gsap.from('.contact .section-label, .contact .section-title, .contact-lead, .contact-links a', {
+  y: 35, opacity: 0, duration: 0.85, stagger: 0.08, ease: 'power3.out',
+  scrollTrigger: { trigger: '#contact', start: 'top 70%' }
+});
+
+// Back to top
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 600);
+});
+backTop.addEventListener('click', () => {
+  gsap.to(window, { duration: reduced ? 0.3 : 1.1, scrollTo: 0, ease: 'power3.inOut' });
+});
+</script>
 </body>
 </html>
